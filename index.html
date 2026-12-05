@@ -1198,11 +1198,243 @@
     /* Toast */
     .toast { background: var(--zinc-950); border-radius: 12px; box-shadow: 0 12px 40px -8px rgba(0,0,0,0.35); font-weight: 500; }
     h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible { outline: none; }
+
+    /* =========================================================
+       Auth pages, modals, logout
+       ========================================================= */
+    body.is-auth, body.modal-open { overflow: hidden; }
+    body.is-auth { overflow: auto; }
+    .auth { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: #fff; }
+    .auth-side {
+      position: relative; isolation: isolate; overflow: hidden; background: var(--zinc-950); color: #fff;
+      padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+    }
+    .auth-side::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(rgba(255,255,255,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.055) 1px, transparent 1px); background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 90% 70% at 40% 20%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse 90% 70% at 40% 20%, #000 20%, transparent 75%); }
+    .auth-side::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(520px circle at 90% 0%, rgba(234,255,0,0.18), transparent 60%), radial-gradient(520px circle at 0% 100%, rgba(79,70,229,0.4), transparent 60%); }
+    .auth-pitch h2 { font-size: clamp(34px, 4vw, 54px); line-height: 1.04; font-weight: 600; letter-spacing: -0.05em; }
+    .auth-pitch h2 span { color: var(--bg-lime); }
+    .auth-pitch ul { list-style: none; margin-top: 28px; display: grid; gap: 14px; color: #d4d4d8; font-size: 16px; }
+    .auth-pitch li { display: flex; align-items: center; gap: 12px; }
+    .auth-pitch li svg { width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(234,255,0,0.15); color: var(--bg-lime); flex-shrink: 0; }
+    .auth-side small { color: #71717a; }
+    .auth-main { display: flex; align-items: center; justify-content: center; padding: clamp(20px, 5vw, 56px); background: #fff; }
+    .auth-card { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 28px; }
+    .auth-brand-m { display: none; padding: 0; }
+    .auth-head h1 { font-size: clamp(28px, 6vw, 34px); line-height: 1.1; font-weight: 600; letter-spacing: -0.045em; color: var(--zinc-950); }
+    .auth-head p { margin-top: 8px; font-size: 16px; color: var(--zinc-500); }
+    .auth-form { display: flex; flex-direction: column; gap: 18px; margin-top: 26px; }
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 14px; font-weight: 600; color: var(--zinc-950); }
+    .field input[type="text"], .field input[type="email"], .field textarea, .field select {
+      width: 100%; min-height: 52px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--zinc-300);
+      background: #fff; color: var(--zinc-950); font-family: var(--font-sans); font-size: 16px; outline: none;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .field textarea { padding: 12px 14px; resize: vertical; line-height: 1.5; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--indigo); box-shadow: 0 0 0 4px rgba(79,70,229,0.18); }
+    .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,0.12); }
+    .field-error { font-size: 13px; line-height: 18px; color: #dc2626; min-height: 0; }
+    .field-error:empty { display: none; }
+    .field-error.is-ok { color: #15803d; }
+    .pw-wrap { position: relative; }
+    .pw-wrap input { padding-right: 104px !important; }
+    .pw-toggle {
+      position: absolute; right: 6px; top: 6px; bottom: 6px; min-width: 88px; padding: 0 12px; border-radius: 9px;
+      border: 0; background: var(--zinc-100); color: var(--zinc-700); font-family: var(--font-sans); font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+      transition: background-color 150ms ease;
+    }
+    .pw-toggle:hover { background: var(--zinc-200); }
+    .pw-toggle svg { width: 16px; height: 16px; }
+    .pw-toggle[aria-pressed="true"] .i-off, .pw-toggle[aria-pressed="false"] .i-on { display: none; }
+    .check { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-size: 15px; color: var(--zinc-700); }
+    .check input { width: 20px; height: 20px; accent-color: var(--zinc-950); flex-shrink: 0; }
+
+    .meter-row { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+    .meter { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .meter i { height: 6px; border-radius: 99px; background: var(--zinc-200); transition: background-color 200ms ease; }
+    .meter[data-level="1"] i:nth-child(-n+1) { background: #ef4444; }
+    .meter[data-level="2"] i:nth-child(-n+2) { background: #f59e0b; }
+    .meter[data-level="3"] i:nth-child(-n+3) { background: #84cc16; }
+    .meter[data-level="4"] i:nth-child(-n+4) { background: #22c55e; }
+    .meter-label { font-size: 13px; font-weight: 600; color: var(--zinc-600); min-width: 84px; text-align: right; }
+    .pw-rules { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; margin-top: 4px; }
+    .pw-rules li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 18px; color: var(--zinc-500); }
+    .pw-rules li::before { content: ""; width: 16px; height: 16px; flex-shrink: 0; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--zinc-300); background: #fff; box-sizing: border-box; }
+    .pw-rules li.ok { color: #15803d; }
+    .pw-rules li.ok::before { content: "✓"; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; color: #fff; background: #22c55e; border-color: #22c55e; }
+    .form-alert { padding: 12px 14px; border-radius: 12px; border: 1px solid #fecaca; background: #fef2f2; color: #b91c1c; font-size: 14px; line-height: 20px; }
+
+    /* Full-width buttons that always fit the device */
+    .big-btn {
+      width: 100%; min-height: 54px; padding: 0 22px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; text-align: center; text-decoration: none;
+      background: var(--zinc-950); color: #fff; border: 1px solid var(--zinc-950);
+      font-family: var(--font-sans); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.12);
+      transition: transform 140ms ease, background-color 160ms ease, box-shadow 200ms ease, opacity 160ms ease;
+    }
+    .big-btn:hover { background: var(--zinc-700); box-shadow: 0 8px 20px -10px rgba(0,0,0,0.5); }
+    .big-btn:active { transform: scale(0.985); }
+    .big-btn[disabled] { opacity: 0.6; cursor: wait; }
+    .big-btn.is-busy .btn-label::after { content: ""; display: inline-block; width: 16px; height: 16px; margin-left: 10px; vertical-align: -3px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 700ms linear infinite; }
+    .big-btn-outline { background: #fff; color: var(--zinc-950); border: 1px solid var(--zinc-300); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .big-btn-outline:hover { background: var(--zinc-100); box-shadow: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .auth-switch { display: flex; align-items: center; gap: 14px; margin: 22px 0 14px; color: var(--zinc-500); font-size: 14px; }
+    .auth-switch::before, .auth-switch::after { content: ""; flex: 1; height: 1px; background: var(--zinc-200); }
+
+    @media (max-width: 900px) {
+      .auth { grid-template-columns: 1fr; }
+      .auth-side { display: none; }
+      .auth-main { align-items: flex-start; padding-top: calc(clamp(24px, 6vw, 56px) + env(safe-area-inset-top, 0px)); padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+      .auth-card { max-width: 520px; margin: 0 auto; }
+      .auth-brand-m { display: inline-flex; }
+    }
+    @media (max-width: 520px) {
+      .auth-main { padding-left: 18px; padding-right: 18px; }
+      .pw-rules { grid-template-columns: 1fr; }
+      .pw-toggle { min-width: 76px; }
+      .pw-wrap input { padding-right: 92px !important; }
+    }
+
+    /* Logout */
+    .sidebar-user { align-items: center; }
+    .sidebar-user > div:not(.avatar) { min-width: 0; flex: 1; }
+    .user-name, .user-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .logout-btn {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; border: 1px solid var(--zinc-200); background: #fff; color: var(--zinc-600);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms ease, color 150ms ease;
+    }
+    .logout-btn:hover { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .logout-btn svg { width: 18px; height: 18px; }
+    .hero-hello { font-size: 15px; font-weight: 500; color: #a1a1aa; margin-bottom: -6px; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal[hidden] { display: none !important; }
+    .modal-backdrop { position: absolute; inset: 0; background: rgba(9,9,11,0.55); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; transition: opacity 200ms ease; }
+    .modal.is-open .modal-backdrop { opacity: 1; }
+    .modal-card {
+      position: relative; width: 100%; max-width: 460px; max-height: calc(100dvh - 40px); overflow-y: auto;
+      background: #fff; border-radius: 18px; padding: 28px 24px 24px; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.5);
+      transform: translateY(12px) scale(0.98); opacity: 0; transition: transform 240ms cubic-bezier(0.22,1,0.36,1), opacity 200ms ease;
+    }
+    .modal.is-open .modal-card { transform: none; opacity: 1; }
+    .modal-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 10px; border: 0; background: transparent; color: var(--zinc-500); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .modal-x:hover { background: var(--zinc-100); color: var(--zinc-950); }
+    .modal-x svg { width: 20px; height: 20px; }
+    .modal h2 { font-size: 24px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em; padding-right: 36px; color: var(--zinc-950); }
+    .modal-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--zinc-500); margin-bottom: 10px; text-transform: uppercase; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,0.25); }
+    .modal-sub { margin-top: 8px; font-size: 15px; color: var(--zinc-500); }
+    .modal-big { font-size: 40px; font-weight: 600; letter-spacing: -0.05em; margin: 18px 0 6px; color: var(--zinc-950); }
+    .modal-note { margin-top: 14px; font-size: 13px; line-height: 1.5; color: var(--zinc-500); }
+    .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+    .countdown { margin-top: 16px; padding: 14px 16px; border-radius: 12px; background: #f7fee7; border: 1px solid #d9f99d; color: #3f6212; font-weight: 600; }
+    .modal .progress-track { height: 8px; margin-top: 14px; }
+    .modal form .field { margin-top: 16px; }
+    @media (max-width: 560px) {
+      .modal { align-items: flex-end; padding: 0; }
+      .modal-card { max-width: none; border-radius: 20px 20px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); max-height: 92dvh; transform: translateY(40px); }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main" data-scroll="main">Skip to main content</a>
-  <div class="app-shell">
+    <!-- ================= AUTH (log in / sign up) ================= -->
+  <div class="auth" id="auth" hidden>
+    <aside class="auth-side" aria-hidden="true">
+      <a class="brand" href="#login" tabindex="-1">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#eaff00" /><path d="M22.5 11.5H14.5L10.5 18L14.5 24.5H22.5" stroke="#030303" stroke-width="3.2" stroke-linecap="square" /><path d="M19.5 14.5L25 18L19.5 21.5" stroke="#030303" stroke-width="3.2" stroke-linecap="square" /></svg>
+        <span class="brand-text" style="color:#fff">CipherNext</span>
+      </a>
+      <div class="auth-pitch">
+        <h2>Learn the skills.<br /><span>Ship the projects.</span></h2>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>Live labs with real mentors</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>Web, AI, ML and cybersecurity tracks</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>Track your progress and assignments</li>
+        </ul>
+      </div>
+      <small>© CipherNext Academy</small>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="brand auth-brand-m" href="#login" aria-label="CipherNext Academy">
+          <svg class="brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#eaff00" /><path d="M22.5 11.5H14.5L10.5 18L14.5 24.5H22.5" stroke="#030303" stroke-width="3.2" stroke-linecap="square" /><path d="M19.5 14.5L25 18L19.5 21.5" stroke="#030303" stroke-width="3.2" stroke-linecap="square" /></svg>
+          <span class="brand-text">CipherNext</span>
+        </a>
+
+        <!-- LOG IN -->
+        <section id="loginPane" aria-labelledby="loginTitle" hidden>
+          <header class="auth-head"><h1 id="loginTitle">Welcome back</h1><p>Log in to continue your learning.</p></header>
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="form-alert" id="loginAlert" role="alert" hidden></div>
+            <div class="field">
+              <label for="lgEmail">Email</label>
+              <input id="lgEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@example.com" />
+              <p class="field-error" id="lgEmailErr"></p>
+            </div>
+            <div class="field">
+              <label for="lgPw">Password</label>
+              <div class="pw-wrap">
+                <input id="lgPw" type="text" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your password" />
+                <button type="button" class="pw-toggle" data-toggle-pw="lgPw" aria-pressed="true" aria-label="Hide password"><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg><span class="pw-label">Hide</span></button>
+              </div>
+              <p class="field-error" id="lgPwErr"></p>
+            </div>
+            <label class="check"><input type="checkbox" id="lgRemember" checked /><span>Keep me signed in on this device</span></label>
+            <button type="submit" class="big-btn" id="loginBtn"><span class="btn-label">Log in</span></button>
+          </form>
+          <div class="auth-switch"><span>New to CipherNext?</span></div>
+          <a class="big-btn big-btn-outline" href="#signup">Create an account</a>
+        </section>
+
+        <!-- SIGN UP -->
+        <section id="signupPane" aria-labelledby="signupTitle" hidden>
+          <header class="auth-head"><h1 id="signupTitle">Create your account</h1><p>Start learning in under a minute.</p></header>
+          <form id="signupForm" class="auth-form" novalidate>
+            <div class="form-alert" id="signupAlert" role="alert" hidden></div>
+            <div class="field">
+              <label for="suName">Full name</label>
+              <input id="suName" type="text" autocomplete="name" placeholder="Your full name" />
+              <p class="field-error" id="suNameErr"></p>
+            </div>
+            <div class="field">
+              <label for="suEmail">Email</label>
+              <input id="suEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="you@example.com" />
+              <p class="field-error" id="suEmailErr"></p>
+            </div>
+            <div class="field">
+              <label for="suPw">Password</label>
+              <div class="pw-wrap">
+                <input id="suPw" type="text" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Create a strong password" aria-describedby="suRules" />
+                <button type="button" class="pw-toggle" data-toggle-pw="suPw" aria-pressed="true" aria-label="Hide password"><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg><span class="pw-label">Hide</span></button>
+              </div>
+              <div class="meter-row"><div class="meter" id="suMeter" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="meter-label" id="suMeterLabel" aria-live="polite">Enter a password</span></div>
+              <ul class="pw-rules" id="suRules"></ul>
+              <p class="field-error" id="suPwErr"></p>
+            </div>
+            <div class="field">
+              <label for="suPw2">Confirm password</label>
+              <div class="pw-wrap">
+                <input id="suPw2" type="text" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type it again" />
+                <button type="button" class="pw-toggle" data-toggle-pw="suPw2" aria-pressed="true" aria-label="Hide password"><svg class="i-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" /><line x1="1" y1="1" x2="23" y2="23" /></svg><svg class="i-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" /><circle cx="12" cy="12" r="3" /></svg><span class="pw-label">Hide</span></button>
+              </div>
+              <p class="field-error" id="suPw2Err" aria-live="polite"></p>
+            </div>
+            <button type="submit" class="big-btn" id="signupBtn"><span class="btn-label">Create account</span></button>
+          </form>
+          <div class="auth-switch"><span>Already registered?</span></div>
+          <a class="big-btn big-btn-outline" href="#login">Log in</a>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
     <!-- Left Navigation Sidebar -->
     <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
 
@@ -1281,11 +1513,14 @@
       </div>
 
       <div class="sidebar-user">
-        <span class="avatar avatar-sm avatar-initials" aria-hidden="true">YN</span>
+        <span class="avatar avatar-sm avatar-initials" id="userInitials" aria-hidden="true">YN</span>
         <div>
-          <div class="user-name">Your Name</div>
-          <div class="user-meta">Student</div>
+          <div class="user-name" id="userName">Your Name</div>
+          <div class="user-meta" id="userMeta">Student</div>
         </div>
+        <button type="button" class="logout-btn" id="logoutBtn" aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><polyline points="16 17 21 12 16 7" /><line x1="21" y1="12" x2="9" y2="12" /></svg>
+        </button>
       </div>
     </aside>
 
@@ -1330,6 +1565,7 @@
       <div class="content view" data-view="dashboard" id="view-dashboard">
         <!-- Hero -->
         <section class="hero" aria-label="Welcome">
+          <div class="hero-hello" id="helloLine"></div>
           <a class="hero-badge" href="#dashboard" data-scroll="leadCard" style="text-decoration:none">
             <b>LIVE</b>
             <span>Today 18:00 · Zero-Trust Network Architecture</span>
@@ -1347,7 +1583,7 @@
           </div>
           <div class="hero-stats">
             <div><div class="hero-stat-num">4<span>+</span></div><div class="hero-stat-label">Active tracks</div></div>
-            <div><div class="hero-stat-num">72<span>%</span></div><div class="hero-stat-label">Sprint progress</div></div>
+            <div><div class="hero-stat-num"><span id="heroPct" style="color:inherit">0</span><span>%</span></div><div class="hero-stat-label">Sprint progress</div></div>
             <div><div class="hero-stat-num">3</div><div class="hero-stat-label">Live sessions this week</div></div>
           </div>
         </section>
@@ -1571,16 +1807,34 @@
       </div>
     </main>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  
+  </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-x" data-close aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+      </button>
+      <div id="modalBody"></div>
+    </div>
   </div>
 
   <script>
     (function () {
-      const $ = (sel, root = document) => root.querySelector(sel);
-      const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+      'use strict';
+      const $ = (s, r = document) => r.querySelector(s);
+      const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+      const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-      const ROUTES = ['dashboard', 'tracks', 'labs', 'assignments', 'mentors'];
-      const TITLES = { dashboard: 'Dashboard', tracks: 'Tracks', labs: 'Live Labs', assignments: 'Assignments', mentors: 'Mentors' };
+      const APP_ROUTES = ['dashboard', 'tracks', 'labs', 'assignments', 'mentors'];
+      const AUTH_ROUTES = ['login', 'signup'];
+      const TITLES = { dashboard: 'Dashboard', tracks: 'Tracks', labs: 'Live Labs', assignments: 'Assignments', mentors: 'Mentors', login: 'Log in', signup: 'Sign up' };
+
+      const appShell = $('#appShell');
+      const authEl = $('#auth');
       const navButtons = $$('.nav-btn');
       const views = $$('.view');
       const topbar = $('.topbar');
@@ -1596,17 +1850,119 @@
       const filterPills = $$('.filter-pill[data-filter]');
       let pendingScroll = null;
 
-      /* ---------- Toast ---------- */
+      /* ================= Data model ================= */
+      const TRACKS = [
+        { id: 'ai', name: 'AI Development', desc: 'RAG pipelines, agents, fine-tuning and shipping LLM apps.', total: 25 },
+        { id: 'cyber', name: 'Cybersecurity', desc: 'Network penetration, threat hunting and zero-trust design.', total: 26 },
+        { id: 'ml', name: 'ML & Data', desc: 'Predictive modeling, feature stores and production ML.', total: 25 },
+        { id: 'web', name: 'Web Development', desc: 'Full-stack TypeScript and edge APIs.', total: 24 }
+      ];
+      const MENTORS = [
+        { name: 'Cybersecurity Mentor', role: 'Add mentor name here', focus: 'Zero-trust, pentesting', ini: 'CS' },
+        { name: 'ML & AI Mentor', role: 'Add mentor name here', focus: 'Transformers, fine-tuning', ini: 'ML' },
+        { name: 'Web Mentor', role: 'Add mentor name here', focus: 'Next.js, edge deployment', ini: 'WD' }
+      ];
+      const LABS = [
+        { title: 'Zero-Trust Network Architecture', mentor: 0, when: 'Today, 18:00', live: true, day: null, h: 18, m: 0 },
+        { title: 'Transformer Fine-Tuning', mentor: 1, when: 'Thu, 19:00', day: 4, h: 19, m: 0 },
+        { title: 'Next.js Edge Deployment', mentor: 2, when: 'Fri, 17:30', day: 5, h: 17, m: 30 }
+      ];
+      const TASKS = [
+        { id: 1, title: 'Build a RAG retrieval pipeline', track: 'AI Dev', due: 'Due Fri' },
+        { id: 2, title: 'Write a Wireshark capture report', track: 'Cybersecurity', due: 'Due Sat' },
+        { id: 3, title: 'Feature store design doc', track: 'ML & Data', due: 'Due Mon' },
+        { id: 4, title: 'Deploy an edge API to production', track: 'Web Dev', due: 'Due Tue' },
+        { id: 5, title: 'Peer review: threat model', track: 'Cybersecurity', due: 'Due Wed' }
+      ];
+      const defaultData = () => ({ lessons: { ai: 0, cyber: 0, ml: 0, web: 0 }, tasks: {}, reminders: {}, requests: {} });
+
+      /* ================= Storage ================= */
+      const mem = {};
+      const store = {
+        get(k) { try { return localStorage.getItem(k); } catch (e) { return mem[k] || null; } },
+        set(k, v) { try { localStorage.setItem(k, v); } catch (e) { mem[k] = v; } },
+        del(k) { try { localStorage.removeItem(k); } catch (e) { delete mem[k]; } }
+      };
+      const sess = {
+        get() { try { return JSON.parse(sessionStorage.getItem('cn_session') || store.get('cn_session') || 'null'); } catch (e) { return null; } },
+        set(email, remember) {
+          this.clear();
+          const v = JSON.stringify({ email });
+          if (remember) store.set('cn_session', v); else { try { sessionStorage.setItem('cn_session', v); } catch (e) { store.set('cn_session', v); } }
+        },
+        clear() { try { sessionStorage.removeItem('cn_session'); } catch (e) {} store.del('cn_session'); }
+      };
+      let users = {};
+      try { users = JSON.parse(store.get('cn_users') || '{}'); } catch (e) { users = {}; }
+      const saveUsers = () => store.set('cn_users', JSON.stringify(users));
+      let user = null; // { email, rec }
+      const data = () => user.rec.data;
+      const save = () => { users[user.email] = user.rec; saveUsers(); };
+
+      /* ================= Password hashing + strength ================= */
+      const b64 = (u8) => btoa(String.fromCharCode.apply(null, Array.from(u8)));
+      const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+      async function hashPw(pw, saltB64) {
+        if (!(window.crypto && crypto.subtle)) throw new Error('nocrypto');
+        const salt = saltB64 ? unb64(saltB64) : crypto.getRandomValues(new Uint8Array(16));
+        const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+        const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt, iterations: 150000, hash: 'SHA-256' }, key, 256);
+        return { salt: b64(salt), hash: b64(new Uint8Array(bits)) };
+      }
+      const COMMON = ['password', '12345678', '123456789', 'qwerty', 'iloveyou', 'admin123', 'welcome1', 'letmein', 'abc12345'];
+      function pwRules(pw, name, email) {
+        const low = pw.toLowerCase();
+        const first = (name || '').trim().split(/\s+/)[0].toLowerCase();
+        const local = (email || '').split('@')[0].toLowerCase();
+        const personal = (first.length >= 3 && low.includes(first)) || (local.length >= 3 && low.includes(local)) || COMMON.some((c) => low.includes(c));
+        return [
+          { label: 'At least 10 characters', ok: pw.length >= 10 },
+          { label: 'An uppercase letter (A–Z)', ok: /[A-Z]/.test(pw) },
+          { label: 'A lowercase letter (a–z)', ok: /[a-z]/.test(pw) },
+          { label: 'A number (0–9)', ok: /\d/.test(pw) },
+          { label: 'A symbol (! @ # $ % …)', ok: /[^A-Za-z0-9]/.test(pw) },
+          { label: 'Not your name, email or a common password', ok: pw.length > 0 && !personal }
+        ];
+      }
+      const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+
+      /* ================= Toast + modal ================= */
       const toastEl = $('#toast');
       let toastTimer;
       function toast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add('is-show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2800);
       }
+      const modal = $('#modal');
+      const modalBody = $('#modalBody');
+      let lastFocus = null;
+      let modalTimer = null;
+      function openModal(html) {
+        lastFocus = document.activeElement;
+        modalBody.innerHTML = html;
+        modal.hidden = false;
+        document.body.classList.add('modal-open');
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        focusModal();
+      }
+      function setModal(html) { modalBody.innerHTML = html; focusModal(); }
+      function focusModal() {
+        const f = $('[data-autofocus]', modalBody) || $('textarea, input, select, .big-btn', modalBody) || $('.modal-x');
+        if (f) f.focus({ preventScroll: true });
+      }
+      function closeModal() {
+        if (modal.hidden) return;
+        modal.classList.remove('is-open');
+        modal.hidden = true;
+        document.body.classList.remove('modal-open');
+        clearInterval(modalTimer);
+        if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+      }
+      modal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeModal(); });
 
-      /* ---------- Side menu (mobile) ---------- */
+      /* ================= Side menu (mobile) ================= */
       function setMenu(open, skipFocus) {
         sidebar.classList.toggle('is-open', open);
         overlay.classList.toggle('is-open', open);
@@ -1620,9 +1976,33 @@
       overlay.addEventListener('click', () => setMenu(false));
       mq.addEventListener('change', () => setMenu(false, true));
 
-      /* ---------- Routing ---------- */
+      /* ================= Routing + auth guard ================= */
       function render(route) {
-        if (!ROUTES.includes(route)) route = 'dashboard';
+        closeModal();
+        if (!user) {
+          const s = sess.get();
+          if (s && users[s.email]) boot(s.email);
+        }
+        const known = APP_ROUTES.concat(AUTH_ROUTES);
+        if (!known.includes(route)) route = user ? 'dashboard' : 'login';
+        if (!user && !AUTH_ROUTES.includes(route)) route = 'login';
+        if (user && AUTH_ROUTES.includes(route)) route = 'dashboard';
+        if (location.hash.slice(1) !== route) history.replaceState(null, '', '#' + route);
+
+        const isAuth = AUTH_ROUTES.includes(route);
+        authEl.hidden = !isAuth;
+        appShell.hidden = isAuth;
+        document.body.classList.toggle('is-auth', isAuth);
+        document.title = TITLES[route] + ' · CipherNext Academy';
+        window.scrollTo(0, 0);
+
+        if (isAuth) {
+          $('#loginPane').hidden = route !== 'login';
+          $('#signupPane').hidden = route !== 'signup';
+          const h = $(route === 'login' ? '#loginTitle' : '#signupTitle');
+          h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+          return;
+        }
         views.forEach((v) => { v.hidden = v.dataset.view !== route; });
         topbar.hidden = route !== 'dashboard';
         navButtons.forEach((b) => {
@@ -1630,9 +2010,7 @@
           b.classList.toggle('is-active', on);
           if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
         });
-        document.title = TITLES[route] + ' · CipherNext Academy';
         if (sidebar.classList.contains('is-open')) setMenu(false, true);
-        window.scrollTo(0, 0);
         if (pendingScroll) {
           const t = document.getElementById(pendingScroll);
           pendingScroll = null;
@@ -1648,28 +2026,195 @@
       }
       window.addEventListener('hashchange', () => render(location.hash.slice(1)));
       navButtons.forEach((b) => b.addEventListener('click', () => go(b.dataset.nav)));
-
       $$('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
         e.preventDefault();
-        if (a.dataset.scroll === 'main') { $('#main').focus?.(); window.scrollTo(0, 0); return; }
+        if (a.dataset.scroll === 'main') { window.scrollTo(0, 0); return; }
         const t = document.getElementById(a.dataset.scroll);
         if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }));
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) setMenu(false);
+        if (e.key === 'Escape') {
+          if (!modal.hidden) closeModal(); else if (sidebar.classList.contains('is-open')) setMenu(false);
+        }
+        if (e.key === 'Tab' && !modal.hidden) {
+          const f = $$('button, [href], input, select, textarea', modal).filter((x) => !x.disabled && x.offsetParent !== null);
+          if (!f.length) return;
+          const first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
         const typing = /^(input|textarea|select)$/i.test(document.activeElement.tagName);
-        if (e.key === '/' && !typing && !topbar.hidden) { e.preventDefault(); searchInput.focus(); }
+        if (e.key === '/' && !typing && user && !topbar.hidden && modal.hidden) { e.preventDefault(); searchInput.focus(); }
       });
 
-      /* ---------- Dashboard: filter + search ---------- */
-      let filter = 'all';
-      let query = '';
+      /* ================= Auth UI ================= */
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-toggle-pw]');
+        if (!t) return;
+        const input = document.getElementById(t.dataset.togglePw);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        t.setAttribute('aria-pressed', String(show));
+        t.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        $('.pw-label', t).textContent = show ? 'Hide' : 'Show';
+        input.focus();
+      });
+      function setErr(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.getElementById(id + 'Err');
+        if (err) { err.textContent = msg || ''; err.classList.remove('is-ok'); }
+        if (input) { if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+        return !msg;
+      }
+      function alertBox(id, msg) { const b = document.getElementById(id); b.textContent = msg || ''; b.hidden = !msg; }
+      function busy(btn, on) { btn.disabled = on; btn.classList.toggle('is-busy', on); }
+
+      // live password feedback on sign up
+      const suPw = $('#suPw'), suPw2 = $('#suPw2'), suName = $('#suName'), suEmail = $('#suEmail');
+      function updateStrength() {
+        const rules = pwRules(suPw.value, suName.value, suEmail.value);
+        $('#suRules').innerHTML = rules.map((r) => '<li class="' + (r.ok ? 'ok' : '') + '">' + r.label + '</li>').join('');
+        const n = rules.filter((r) => r.ok).length;
+        let level = 0, label = 'Enter a password';
+        if (suPw.value) {
+          if (n <= 2) { level = 1; label = 'Weak'; } else if (n <= 4) { level = 2; label = 'Fair'; } else if (n === 5) { level = 3; label = 'Good'; } else { level = 4; label = suPw.value.length >= 14 ? 'Very strong' : 'Strong'; }
+        }
+        $('#suMeter').dataset.level = level;
+        $('#suMeterLabel').textContent = label;
+        return n === rules.length;
+      }
+      function updateMatch() {
+        const err = $('#suPw2Err');
+        if (!suPw2.value) { err.textContent = ''; suPw2.removeAttribute('aria-invalid'); return false; }
+        const same = suPw.value === suPw2.value;
+        err.textContent = same ? 'Passwords match ✓' : 'Passwords don’t match yet';
+        err.classList.toggle('is-ok', same);
+        if (same) suPw2.removeAttribute('aria-invalid'); else suPw2.setAttribute('aria-invalid', 'true');
+        return same;
+      }
+      [suPw, suName, suEmail].forEach((el) => el.addEventListener('input', () => {
+        updateStrength();
+        if (el === suPw) setErr('suPw', ''); else setErr(el.id, '');
+        if (suPw2.value) updateMatch();
+      }));
+      suPw2.addEventListener('input', updateMatch);
+      updateStrength();
+
+      $('#signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox('signupAlert', '');
+        const name = suName.value.trim().replace(/\s+/g, ' ');
+        const email = suEmail.value.trim().toLowerCase();
+        const pw = suPw.value;
+        const results = [
+          setErr('suName', name.length < 2 ? 'Please enter your full name.' : ''),
+          setErr('suEmail', !validEmail(email) ? 'Enter a valid email address.' : users[email] ? 'An account with this email already exists. Try logging in.' : ''),
+          setErr('suPw', updateStrength() ? '' : 'Your password needs to meet every requirement above.'),
+          setErr('suPw2', pw !== suPw2.value ? 'Passwords don’t match.' : '')
+        ];
+        if (results.includes(false)) {
+          const firstBad = ['suName', 'suEmail', 'suPw', 'suPw2'].find((id, i) => !results[i]);
+          document.getElementById(firstBad).focus();
+          return;
+        }
+        const btn = $('#signupBtn');
+        busy(btn, true);
+        try {
+          const h = await hashPw(pw);
+          users[email] = { name, salt: h.salt, hash: h.hash, created: Date.now(), data: defaultData() };
+          saveUsers();
+          sess.set(email, true);
+          $('#signupForm').reset(); updateStrength(); $('#suPw2Err').textContent = '';
+          boot(email);
+          go('dashboard');
+          toast('Welcome to CipherNext, ' + name.split(' ')[0] + '!');
+        } catch (err) {
+          alertBox('signupAlert', err.message === 'nocrypto'
+            ? 'This browser can’t secure passwords on this page. Open it in an up-to-date browser over HTTPS.'
+            : 'Something went wrong creating your account. Please try again.');
+        } finally { busy(btn, false); }
+      });
+
+      let lock = { count: 0, until: 0 };
+      try { lock = JSON.parse(store.get('cn_lock') || '') || lock; } catch (e) {}
+      $('#loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertBox('loginAlert', '');
+        const email = $('#lgEmail').value.trim().toLowerCase();
+        const pw = $('#lgPw').value;
+        const ok = [
+          setErr('lgEmail', !validEmail(email) ? 'Enter the email you signed up with.' : ''),
+          setErr('lgPw', !pw ? 'Enter your password.' : '')
+        ];
+        if (ok.includes(false)) { (ok[0] ? $('#lgPw') : $('#lgEmail')).focus(); return; }
+        const wait = Math.ceil((lock.until - Date.now()) / 1000);
+        if (wait > 0) { alertBox('loginAlert', 'Too many attempts. Please wait ' + wait + ' seconds and try again.'); return; }
+        const btn = $('#loginBtn');
+        busy(btn, true);
+        try {
+          const rec = users[email];
+          const h = await hashPw(pw, rec ? rec.salt : null);
+          if (rec && h.hash === rec.hash) {
+            lock = { count: 0, until: 0 }; store.set('cn_lock', JSON.stringify(lock));
+            sess.set(email, $('#lgRemember').checked);
+            $('#loginForm').reset();
+            boot(email);
+            go('dashboard');
+            toast('Welcome back, ' + rec.name.split(' ')[0] + '!');
+          } else {
+            lock.count += 1;
+            if (lock.count >= 5) { lock = { count: 0, until: Date.now() + 30000 }; }
+            store.set('cn_lock', JSON.stringify(lock));
+            alertBox('loginAlert', lock.until > Date.now() ? 'Too many attempts. Please wait 30 seconds and try again.' : 'Incorrect email or password. Please try again.');
+            $('#lgPw').focus();
+          }
+        } catch (err) {
+          alertBox('loginAlert', err.message === 'nocrypto'
+            ? 'This browser can’t secure passwords on this page. Open it in an up-to-date browser over HTTPS.'
+            : 'Something went wrong. Please try again.');
+        } finally { busy(btn, false); }
+      });
+      $('#loginForm').addEventListener('input', (e) => { if (e.target.id) setErr(e.target.id, ''); });
+
+      $('#logoutBtn').addEventListener('click', () => {
+        sess.clear(); user = null; closeModal(); setMenu(false, true);
+        go('login');
+        toast('You’ve been logged out');
+      });
+
+      /* ================= Progress ================= */
+      const trackById = (id) => TRACKS.find((t) => t.id === id);
+      const pct = (id) => Math.round((data().lessons[id] / trackById(id).total) * 100);
+      const currentTrack = () => { const r = $('.module-row.is-selected'); return r ? r.dataset.track : 'ai'; };
+      moduleRows.forEach((r) => { r.dataset.status = $('.status-text', r).textContent; });
+
+      function syncLead() {
+        const row = $('.module-row.is-selected');
+        if (!row) return;
+        const p = pct(row.dataset.track) + '%';
+        $('#leadTrackLabel').textContent = row.dataset.kicker;
+        $('#leadTitle').textContent = row.dataset.title;
+        $('#leadProgress').textContent = p;
+        $('#heroPct').textContent = p.replace('%', '');
+      }
+      function applyProgress() {
+        moduleRows.forEach((row) => {
+          const p = pct(row.dataset.track);
+          $('.progress-fill', row).style.width = p + '%';
+          $('.progress-val', row).textContent = p + '%';
+          $('.status-text', row).textContent = p === 0 ? 'Not started' : p === 100 ? 'Completed' : row.dataset.status;
+        });
+        syncLead();
+        renderTracks();
+      }
+
+      /* ================= Dashboard: filter + search ================= */
+      let filter = 'all', query = '';
       function applyFilters() {
         let visible = 0;
         moduleRows.forEach((row) => {
-          const match = (filter === 'all' || row.dataset.track === filter) &&
-                        (!query || row.textContent.toLowerCase().includes(query));
+          const match = (filter === 'all' || row.dataset.track === filter) && (!query || row.textContent.toLowerCase().includes(query));
           row.classList.toggle('is-hidden', !match);
           if (match) visible += 1;
         });
@@ -1678,181 +2223,232 @@
       }
       function setFilter(value) {
         filter = value;
-        filterPills.forEach((p) => {
-          const on = p.dataset.filter === value;
-          p.classList.toggle('is-active', on);
-          p.setAttribute('aria-selected', String(on));
-        });
+        filterPills.forEach((p) => { const on = p.dataset.filter === value; p.classList.toggle('is-active', on); p.setAttribute('aria-selected', String(on)); });
         applyFilters();
       }
       filterPills.forEach((p) => p.addEventListener('click', () => setFilter(p.dataset.filter)));
       searchInput.addEventListener('input', () => { query = searchInput.value.trim().toLowerCase(); applyFilters(); });
       $('#clearFilters').addEventListener('click', () => { searchInput.value = ''; query = ''; setFilter('all'); searchInput.focus(); });
 
-      const leadTrackLabel = $('#leadTrackLabel');
-      const leadTitle = $('#leadTitle');
-      const leadProgress = $('#leadProgress');
       function selectModule(row) {
         moduleRows.forEach((r) => r.classList.remove('is-selected'));
         row.classList.add('is-selected');
-        leadTrackLabel.textContent = row.dataset.kicker;
-        leadTitle.textContent = row.dataset.title;
-        leadProgress.textContent = row.dataset.progress;
+        if (user) syncLead();
         if (mq.matches) $('#leadCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
       moduleRows.forEach((row) => {
         row.addEventListener('click', () => selectModule(row));
-        row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectModule(row); }
-        });
+        row.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectModule(row); } });
+      });
+      $('#joinLabBtn').addEventListener('click', () => go('labs'));
+
+      /* ----- Resume lab (marks lessons complete) ----- */
+      function resumeHtml() {
+        const id = currentTrack(), t = trackById(id), done = data().lessons[id], p = pct(id);
+        const finished = done >= t.total;
+        return '<div class="modal-kicker">' + esc(t.name) + '</div>' +
+          '<h2 id="modalTitle">' + (finished ? 'Track complete 🎉' : 'Lesson ' + (done + 1) + ' of ' + t.total) + '</h2>' +
+          '<p class="modal-sub">' + (finished ? 'You’ve finished every lesson in this track. Great work!' : 'Work through this lesson in your lab, then mark it complete to update your progress.') + '</p>' +
+          '<div class="modal-big">' + p + '%</div>' +
+          '<div class="progress-track"><div class="progress-fill" style="width:' + p + '%"></div></div>' +
+          '<p class="modal-note">' + done + ' of ' + t.total + ' lessons completed</p>' +
+          '<div class="modal-actions">' +
+            (finished ? '' : '<button type="button" class="big-btn" data-act="complete" data-autofocus>Mark lesson complete</button>') +
+            '<button type="button" class="big-btn big-btn-outline" data-close>' + (finished ? 'Done' : 'Close') + '</button></div>';
+      }
+      $('#resumeBtn').addEventListener('click', () => openModal(resumeHtml()));
+
+      /* ----- Live lab details + calendar ----- */
+      function labDate(l) {
+        const d = new Date(); d.setHours(l.h, l.m, 0, 0);
+        if (l.day !== null) { d.setDate(d.getDate() + ((l.day - d.getDay() + 7) % 7)); if (d < new Date()) d.setDate(d.getDate() + 7); }
+        return d;
+      }
+      function countdownText(l) {
+        const diff = labDate(l) - new Date();
+        if (diff > 0) {
+          const m = Math.floor(diff / 60000), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60);
+          return 'Starts in ' + (d ? d + 'd ' : '') + (h || d ? h + 'h ' : '') + (m % 60) + 'm';
+        }
+        return diff > -90 * 60000 ? '● Happening now' : 'This session has ended';
+      }
+      function labHtml(i) {
+        const l = LABS[i], m = MENTORS[l.mentor];
+        return '<div class="modal-kicker">' + (l.live ? '<span class="live-dot"></span> Live today' : 'Upcoming lab') + '</div>' +
+          '<h2 id="modalTitle">' + esc(l.title) + '</h2>' +
+          '<p class="modal-sub">' + esc(m.name) + ' · ' + esc(l.when) + '</p>' +
+          '<div class="countdown" id="countdown">' + countdownText(l) + '</div>' +
+          '<div class="modal-actions">' +
+            '<button type="button" class="big-btn" data-act="ics" data-lab="' + i + '" data-autofocus>Add to calendar</button>' +
+            '<button type="button" class="big-btn big-btn-outline" data-close>Close</button></div>' +
+          '<p class="modal-note">Your instructor shares the room link before the session starts. Add it to your calendar so you never miss it.</p>';
+      }
+      function showLab(i) {
+        openModal(labHtml(i));
+        clearInterval(modalTimer);
+        modalTimer = setInterval(() => { const c = $('#countdown'); if (c) c.textContent = countdownText(LABS[i]); }, 30000);
+      }
+      function downloadIcs(l) {
+        const d = labDate(l), end = new Date(d.getTime() + 3600000);
+        const f = (x) => x.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CipherNext Academy//EN', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@ciphernext', 'DTSTAMP:' + f(new Date()), 'DTSTART:' + f(d), 'DTEND:' + f(end), 'SUMMARY:' + l.title + ' (CipherNext live lab)', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' }));
+        a.download = 'ciphernext-lab.ics';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        toast('Calendar event downloaded');
+      }
+      $('#enterRoomBtn').addEventListener('click', () => showLab(0));
+
+      /* modal actions */
+      modalBody.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-act]');
+        if (!b) return;
+        if (b.dataset.act === 'complete') {
+          const id = currentTrack(), t = trackById(id);
+          if (data().lessons[id] < t.total) {
+            data().lessons[id] += 1; save(); applyProgress();
+            toast(data().lessons[id] >= t.total ? 'Track complete! 🎉' : 'Lesson complete · ' + pct(id) + '% done');
+            setModal(resumeHtml());
+          }
+        } else if (b.dataset.act === 'ics') {
+          downloadIcs(LABS[Number(b.dataset.lab)]);
+        }
+      });
+      modalBody.addEventListener('submit', (e) => {
+        const form = e.target.closest('#reqForm');
+        if (!form) return;
+        e.preventDefault();
+        const topic = $('#reqTopic').value.trim();
+        if (topic.length < 10) { setErr('reqTopic', 'Tell your mentor a bit more (at least 10 characters).'); $('#reqTopic').focus(); return; }
+        const i = Number(form.dataset.mentor);
+        data().requests[i] = { topic, when: $('#reqWhen').value, at: Date.now() };
+        save(); renderMentors(); closeModal();
+        toast('Request sent to ' + MENTORS[i].name);
       });
 
-      $('#joinLabBtn').addEventListener('click', () => go('labs'));
-      $('#resumeBtn').addEventListener('click', () => toast('Resuming: ' + leadTitle.textContent));
-      $('#enterRoomBtn').addEventListener('click', () => toast('Joining “Zero-Trust Network Architecture”…'));
-
-      /* ---------- Tracks ---------- */
-      const tracks = [
-        { id: 'ai', name: 'AI Development', desc: 'RAG pipelines, agents, fine-tuning and shipping LLM apps.', pct: 72, lessons: '18 of 25 lessons' },
-        { id: 'cyber', name: 'Cybersecurity', desc: 'Network penetration, threat hunting and zero-trust design.', pct: 54, lessons: '14 of 26 lessons' },
-        { id: 'ml', name: 'ML & Data', desc: 'Predictive modeling, feature stores and production ML.', pct: 88, lessons: '22 of 25 lessons' },
-        { id: 'web', name: 'Web Development', desc: 'Full-stack TypeScript and edge APIs.', pct: 100, lessons: '24 of 24 lessons' }
-      ];
-      $('#trackGrid').innerHTML = tracks.map((t) => `
-        <article class="item-card">
-          <div class="item-meta">${t.lessons}</div>
-          <h2>${t.name}</h2>
-          <p>${t.desc}</p>
-          <div class="progress-cell">
-            <div class="progress-track"><div class="progress-fill ${t.id === 'ai' ? 'is-blue' : ''}" style="width:${t.pct}%"></div></div>
-            <span class="progress-val">${t.pct}%</span>
-          </div>
-          <button type="button" class="btn ${t.pct < 100 ? 'btn-dark' : ''}" data-open-track="${t.id}">${t.pct < 100 ? 'Continue' : 'Review'}</button>
-        </article>`).join('');
+      /* ================= Tracks ================= */
+      function renderTracks() {
+        if (!user) return;
+        $('#trackGrid').innerHTML = TRACKS.map((t) => {
+          const done = data().lessons[t.id], p = pct(t.id), fin = done >= t.total;
+          return '<article class="item-card"><div class="item-meta">' + done + ' of ' + t.total + ' lessons</div>' +
+            '<h2>' + t.name + '</h2><p>' + t.desc + '</p>' +
+            '<div class="progress-cell"><div class="progress-track"><div class="progress-fill ' + (t.id === 'ai' ? 'is-blue' : '') + '" style="width:' + p + '%"></div></div><span class="progress-val">' + p + '%</span></div>' +
+            '<button type="button" class="btn ' + (fin ? '' : 'btn-dark') + '" data-open-track="' + t.id + '">' + (fin ? 'Review' : done ? 'Continue' : 'Start') + '</button></article>';
+        }).join('');
+      }
       $('#trackGrid').addEventListener('click', (e) => {
         const b = e.target.closest('[data-open-track]');
         if (!b) return;
         const row = moduleRows.find((r) => r.dataset.track === b.dataset.openTrack);
         searchInput.value = ''; query = ''; setFilter('all');
-        if (row) selectModule(row);
+        if (row) { moduleRows.forEach((r) => r.classList.remove('is-selected')); row.classList.add('is-selected'); syncLead(); }
         go('dashboard', 'leadCard');
       });
 
-      /* ---------- Live labs ---------- */
-      const mentors = [
-        { name: 'Cybersecurity Mentor', role: 'Add mentor name here', focus: 'Zero-trust, pentesting', ini: 'CS' },
-        { name: 'ML & AI Mentor', role: 'Add mentor name here', focus: 'Transformers, fine-tuning', ini: 'ML' },
-        { name: 'Web Mentor', role: 'Add mentor name here', focus: 'Next.js, edge deployment', ini: 'WD' }
-      ];
-      const labs = [
-        { title: 'Zero-Trust Network Architecture', mentor: 0, when: 'Today, 18:00', live: true },
-        { title: 'Transformer Fine-Tuning', mentor: 1, when: 'Thu, 19:00' },
-        { title: 'Next.js Edge Deployment', mentor: 2, when: 'Fri, 17:30' }
-      ];
-      $('#labList').innerHTML = labs.map((l, i) => {
-        const m = mentors[l.mentor];
-        return `
-        <div class="lab-row ${l.live ? 'is-live' : ''}">
-          <div class="lab-info">
-            <span class="avatar avatar-sm avatar-initials" aria-hidden="true">${m.ini}</span>
-            <div>
-              <div class="lab-when">${l.live ? '● LIVE · ' : ''}${l.when}</div>
-              <div class="lab-title">${l.title}</div>
-              <div class="lab-sub">${m.name}</div>
-            </div>
-          </div>
-          <div class="lab-actions">
-            ${l.live
-              ? `<button type="button" class="btn btn-dark" data-lab-join="${i}">Enter room</button>`
-              : `<button type="button" class="btn" data-lab-remind="${i}" aria-pressed="false">Remind me</button>`}
-          </div>
-        </div>`;
-      }).join('');
+      /* ================= Live labs ================= */
+      function renderLabs() {
+        if (!user) return;
+        $('#labList').innerHTML = LABS.map((l, i) => {
+          const m = MENTORS[l.mentor], on = !!data().reminders[i];
+          return '<div class="lab-row ' + (l.live ? 'is-live' : '') + '"><div class="lab-info"><span class="avatar avatar-sm avatar-initials" aria-hidden="true">' + m.ini + '</span><div>' +
+            '<div class="lab-when">' + (l.live ? '● LIVE · ' : '') + l.when + '</div><div class="lab-title">' + l.title + '</div><div class="lab-sub">' + m.name + '</div></div></div>' +
+            '<div class="lab-actions">' +
+              (l.live ? '<button type="button" class="btn btn-dark" data-lab-open="' + i + '">Enter room</button>'
+                      : '<button type="button" class="btn" data-lab-open="' + i + '">Details</button><button type="button" class="btn ' + (on ? 'is-on' : '') + '" data-lab-remind="' + i + '" aria-pressed="' + on + '">' + (on ? 'Reminder on ✓' : 'Remind me') + '</button>') +
+            '</div></div>';
+        }).join('');
+      }
       $('#labList').addEventListener('click', (e) => {
-        const j = e.target.closest('[data-lab-join]');
-        if (j) { toast('Joining “' + labs[j.dataset.labJoin].title + '”…'); return; }
+        const o = e.target.closest('[data-lab-open]');
+        if (o) { showLab(Number(o.dataset.labOpen)); return; }
         const r = e.target.closest('[data-lab-remind]');
         if (r) {
-          const on = r.getAttribute('aria-pressed') !== 'true';
-          const lab = labs[r.dataset.labRemind];
-          r.setAttribute('aria-pressed', String(on));
-          r.classList.toggle('is-on', on);
+          const i = Number(r.dataset.labRemind), on = !data().reminders[i];
+          data().reminders[i] = on; save();
+          r.setAttribute('aria-pressed', String(on)); r.classList.toggle('is-on', on);
           r.textContent = on ? 'Reminder on ✓' : 'Remind me';
-          toast(on ? 'Reminder set for ' + lab.when : 'Reminder removed');
+          toast(on ? 'Reminder saved for ' + LABS[i].when : 'Reminder removed');
         }
       });
 
-      /* ---------- Assignments ---------- */
-      const tasks = [
-        { id: 1, title: 'Build a RAG retrieval pipeline', track: 'AI Dev', due: 'Due Fri', done: false },
-        { id: 2, title: 'Write a Wireshark capture report', track: 'Cybersecurity', due: 'Due Sat', done: false },
-        { id: 3, title: 'Feature store design doc', track: 'ML & Data', due: 'Due Mon', done: false },
-        { id: 4, title: 'Deploy an edge API to production', track: 'Web Dev', due: 'Completed', done: true },
-        { id: 5, title: 'Peer review: threat model', track: 'Cybersecurity', due: 'Completed', done: true }
-      ];
+      /* ================= Assignments ================= */
       let taskFilter = 'all';
       const taskList = $('#taskList');
       const navBadge = $('#navBadge');
       const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>';
       function renderTasks(focusId) {
-        const done = tasks.filter((t) => t.done).length;
-        const left = tasks.length - done;
-        $('#taskSummary').textContent = done + ' of ' + tasks.length + ' done';
+        if (!user) return;
+        const isDone = (t) => !!data().tasks[t.id];
+        const done = TASKS.filter(isDone).length, left = TASKS.length - done;
+        $('#taskSummary').textContent = done + ' of ' + TASKS.length + ' done';
         $('#taskLeft').textContent = left === 0 ? 'All caught up 🎉' : left + ' left';
-        $('#taskBar').style.width = Math.round((done / tasks.length) * 100) + '%';
-        navBadge.textContent = left;
-        navBadge.hidden = left === 0;
-        const shown = tasks.filter((t) => taskFilter === 'all' || (taskFilter === 'done') === t.done);
-        taskList.innerHTML = shown.length ? shown.map((t) => `
-          <div class="task ${t.done ? 'is-done' : ''}">
-            <button type="button" class="task-check" role="checkbox" aria-checked="${t.done}" aria-label="Mark “${t.title}” as ${t.done ? 'not done' : 'done'}" data-task="${t.id}">${CHECK}</button>
-            <div>
-              <div class="task-title">${t.title}</div>
-              <div class="task-meta">${t.track} · ${t.due}</div>
-            </div>
-          </div>`).join('') : `<div class="empty"><strong>Nothing here</strong><p>${taskFilter === 'done' ? 'Finish an assignment and it will show up here.' : 'You have no assignments left. Nice work!'}</p></div>`;
+        $('#taskBar').style.width = Math.round((done / TASKS.length) * 100) + '%';
+        navBadge.textContent = left; navBadge.hidden = left === 0;
+        const shown = TASKS.filter((t) => taskFilter === 'all' || (taskFilter === 'done') === isDone(t));
+        taskList.innerHTML = shown.length ? shown.map((t) => '<div class="task ' + (isDone(t) ? 'is-done' : '') + '">' +
+          '<button type="button" class="task-check" role="checkbox" aria-checked="' + isDone(t) + '" aria-label="Mark “' + esc(t.title) + '” as ' + (isDone(t) ? 'not done' : 'done') + '" data-task="' + t.id + '">' + CHECK + '</button>' +
+          '<div><div class="task-title">' + t.title + '</div><div class="task-meta">' + t.track + ' · ' + (isDone(t) ? 'Completed' : t.due) + '</div></div></div>').join('')
+          : '<div class="empty"><strong>Nothing here</strong><p>' + (taskFilter === 'done' ? 'Finish an assignment and it will show up here.' : 'You have no assignments left. Nice work!') + '</p></div>';
         if (focusId) { const el = $('[data-task="' + focusId + '"]', taskList); if (el) el.focus(); }
       }
       taskList.addEventListener('click', (e) => {
         const b = e.target.closest('[data-task]');
         if (!b) return;
-        const t = tasks.find((x) => x.id === Number(b.dataset.task));
-        t.done = !t.done;
-        t.due = t.done ? 'Completed' : 'Due soon';
-        renderTasks(t.id);
-        if (t.done) toast('Nice! “' + t.title + '” marked done');
+        const id = Number(b.dataset.task), t = TASKS.find((x) => x.id === id);
+        if (data().tasks[id]) delete data().tasks[id]; else { data().tasks[id] = true; toast('Nice! “' + t.title + '” marked done'); }
+        save(); renderTasks(id);
       });
       $$('[data-task-filter]').forEach((p) => p.addEventListener('click', () => {
         taskFilter = p.dataset.taskFilter;
-        $$('[data-task-filter]').forEach((x) => {
-          const on = x === p;
-          x.classList.toggle('is-active', on);
-          x.setAttribute('aria-selected', String(on));
-        });
+        $$('[data-task-filter]').forEach((x) => { const on = x === p; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', String(on)); });
         renderTasks();
       }));
-      renderTasks();
 
-      /* ---------- Mentors ---------- */
-      $('#mentorGrid').innerHTML = mentors.map((m, i) => `
-        <article class="item-card mentor-card">
-          <span class="avatar avatar-lg avatar-initials" aria-hidden="true">${m.ini}</span>
-          <div>
-            <h2>${m.name}</h2>
-            <p>${m.role}</p>
-          </div>
-          <div class="item-meta">Focus: ${m.focus}</div>
-          <button type="button" class="btn" data-mentor="${i}">Request a session</button>
-        </article>`).join('');
+      /* ================= Mentors ================= */
+      function renderMentors() {
+        if (!user) return;
+        $('#mentorGrid').innerHTML = MENTORS.map((m, i) => {
+          const sent = !!data().requests[i];
+          return '<article class="item-card mentor-card"><span class="avatar avatar-lg avatar-initials" aria-hidden="true">' + m.ini + '</span>' +
+            '<div><h2>' + m.name + '</h2><p>' + m.role + '</p></div><div class="item-meta">Focus: ' + m.focus + '</div>' +
+            '<button type="button" class="btn ' + (sent ? 'is-on' : '') + '" data-mentor="' + i + '"' + (sent ? ' disabled' : '') + '>' + (sent ? 'Request sent ✓' : 'Request a session') + '</button></article>';
+        }).join('');
+      }
       $('#mentorGrid').addEventListener('click', (e) => {
         const b = e.target.closest('[data-mentor]');
-        if (!b) return;
-        b.textContent = 'Request sent ✓';
-        b.classList.add('is-on');
-        toast('Request sent to ' + mentors[b.dataset.mentor].name);
+        if (!b || b.disabled) return;
+        const i = Number(b.dataset.mentor), m = MENTORS[i];
+        openModal('<h2 id="modalTitle">Request a session</h2><p class="modal-sub">with ' + esc(m.name) + ' · ' + esc(m.focus) + '</p>' +
+          '<form id="reqForm" data-mentor="' + i + '" novalidate>' +
+          '<div class="field"><label for="reqTopic">What do you need help with?</label><textarea id="reqTopic" rows="4" maxlength="400" placeholder="e.g. I’m stuck on setting up the retrieval step…" data-autofocus></textarea><p class="field-error" id="reqTopicErr"></p></div>' +
+          '<div class="field"><label for="reqWhen">Preferred time</label><select id="reqWhen"><option>Weekday evening</option><option>Weekend</option><option>Any time</option></select></div>' +
+          '<div class="modal-actions"><button type="submit" class="big-btn">Send request</button><button type="button" class="big-btn big-btn-outline" data-close>Cancel</button></div></form>');
       });
 
-      /* ---------- Init ---------- */
+      /* ================= Boot a signed-in user ================= */
+      function boot(email) {
+        const rec = users[email];
+        rec.data = Object.assign(defaultData(), rec.data || {});
+        user = { email, rec };
+        const name = rec.name;
+        const initials = name.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+        $('#userName').textContent = name;
+        $('#userMeta').textContent = email;
+        $('#userInitials').textContent = initials;
+        $('#helloLine').textContent = 'Welcome back, ' + name.split(' ')[0] + ' 👋';
+        taskFilter = 'all';
+        $$('[data-task-filter]').forEach((x) => { const on = x.dataset.taskFilter === 'all'; x.classList.toggle('is-active', on); x.setAttribute('aria-selected', String(on)); });
+        searchInput.value = ''; query = ''; setFilter('all');
+        const first = moduleRows.find((r) => r.dataset.track === 'ai');
+        moduleRows.forEach((r) => r.classList.remove('is-selected'));
+        if (first) first.classList.add('is-selected');
+        applyProgress(); renderLabs(); renderTasks(); renderMentors();
+      }
+
+      /* ================= Init ================= */
       applyFilters();
       render(location.hash.slice(1));
     })();
