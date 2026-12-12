@@ -1,0 +1,255 @@
+/* ValueVille MALL - flat green buttons, hero spacing, wishlist card fix */
+
+/* 1. Every green button is flat, same deep green as the hero "Start shopping" */
+:root {
+  --vv-btn-green: #285a35;
+  --vv-btn-green-h: #2f6a3e;
+}
+.btn:not(.ghost):not(.dkb),
+button.btn:not(.ghost):not(.dkb),
+a.btn:not(.ghost):not(.dkb) {
+  background: #285a35 !important;
+  border-color: #285a35 !important;
+  box-shadow: none !important;
+}
+.btn:not(.ghost):not(.dkb):hover:not(:disabled) {
+  background: #2f6a3e !important;
+  border-color: #2f6a3e !important;
+  box-shadow: none !important;
+}
+.m-hi .m-b a:first-child { background: #285a35 !important; box-shadow: none !important; }
+/* keep the hero button's own soft shadow and orange arrow */
+.hero a.btn.btn-start { box-shadow: 0 14px 28px -14px rgb(40 90 53 / .55) !important; }
+
+/* 2. Wishlist: no orange basket on top of "Move to cart" */
+.pc:has(.pcb) .pc-add { display: none !important; }
+.pcb .btn { width: 100%; justify-content: center; }
+
+/* 3. Hero: Start shopping / Browse all products / trust list sit on one even rhythm */
+@media (max-width: 640px) {
+  .hero .row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 18px !important;
+    margin: 28px 0 28px !important;
+  }
+  .hero .row a.btn.btn-start { align-self: stretch; }
+  .hero a.btn.ghost { min-height: 0 !important; padding: 0 !important; line-height: 1.2; }
+  .hero .trust {
+    margin: 0 !important;
+    padding: 0;
+    gap: 14px 22px !important;
+    justify-content: center;
+  }
+}
+
+/* ---------- top notice: ValueVille orange with white text ---------- */
+.ora-note,
+html[data-theme="dark"] .ora-note {
+  background: linear-gradient(90deg, #bd4408, #cf520c) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+.ora-note .tx,
+.ora-note .tx b,
+.ora-note b {
+  color: #fff !important;
+}
+
+.ora-note .tx b {
+  font-weight: 800;
+}
+
+.ora-note .ora-x {
+  color: #fff !important;
+}
+
+.ora-note .ora-x:hover {
+  background: rgba(255, 255, 255, .2) !important;
+  color: #fff !important;
+}
+
+/* ---------- vendor declaration: bright, readable text (was pale grey on white) ---------- */
+.vdecl {
+  color: #14231a !important;
+  font-size: 15px;
+  line-height: 1.7;
+  padding: 14px 16px 14px 34px;
+  margin: 10px 0 14px;
+  background: #f1f8f3;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  opacity: 1 !important;
+}
+
+.vdecl li {
+  color: #14231a !important;
+  margin: 0 0 8px;
+  opacity: 1 !important;
+}
+
+.vdecl li b {
+  color: #0b5228 !important;
+  font-weight: 800;
+}
+
+.vdecl-chk,
+.vdecl-chk * {
+  color: #14231a !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+.vdecl-chk input {
+  accent-color: #0b5228;
+}
+
+html[data-theme="dark"] .vdecl {
+  background: #10241a;
+  border-color: #2c5a3e;
+}
+
+html[data-theme="dark"] .vdecl,
+html[data-theme="dark"] .vdecl li,
+html[data-theme="dark"] .vdecl-chk,
+html[data-theme="dark"] .vdecl-chk * {
+  color: #eaf6ee !important;
+}
+
+html[data-theme="dark"] .vdecl li b {
+  color: #7fe0a4 !important;
+}
+
+/* ---------- delivery area picker (checkout) ---------- */
+.dlv {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 14px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  background: #f4faf6;
+}
+
+.dlv label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  color: #14231a;
+}
+
+.dlv select,
+.dlv input {
+  width: 100%;
+}
+
+.dlv .note {
+  margin: 0;
+  color: #3b4f43;
+}
+
+/* ---------- optional installation ---------- */
+.inst-box {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+  padding: 16px;
+  border: 1.5px solid #f26a1b;
+  border-radius: 16px;
+  background: #fff6ee;
+  color: #2a1a0e;
+}
+
+.inst-box > div:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.inst-box b {
+  color: #14231a;
+}
+
+.inst-box span {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.inst-box .ip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inst-box .ip b {
+  font-size: 22px;
+}
+
+.inst-box .note {
+  margin: 0;
+}
+
+.insl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #9a3d00;
+  cursor: pointer;
+}
+
+.insl input {
+  accent-color: #f26a1b;
+}
+
+/* checkout steps and the distance field must really hide when marked hidden (a grid rule was overriding it) */
+#cf [hidden],
+.dlv [hidden],
+#adm [hidden] {
+  display: none !important;
+}
+
+/* vendor document upload status */
+.fup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: -4px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.fup[hidden] {
+  display: none !important;
+}
+
+.fup img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.fup.busy {
+  background: #fff6e5;
+  color: #6b4400;
+}
+
+.fup.ok {
+  background: #e3f5ea;
+  color: #0b5228;
+}
+
+.fup.bad {
+  background: #fdeceb;
+  color: #a1160b;
+}

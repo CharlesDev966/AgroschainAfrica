@@ -1,0 +1,31 @@
+/* Used by: pages/info/sell.html  (Sell with us landing page) */
+.sl-wrap{padding-top:18px;padding-bottom:40px}
+.sl-hero{position:relative;display:block;overflow:hidden;border-radius:14px;min-height:230px;background:linear-gradient(135deg,#dff0e6 0%,#c4e0d0 100%);color:#fff;text-decoration:none;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.sl-copy{position:absolute;inset:0 auto 0 0;width:64%;display:flex;align-items:center;padding:0 0 0 clamp(20px,6vw,72px);background:#0b5228;clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+.sl-copy h1{margin:0;font-size:clamp(26px,6.2vw,76px);line-height:1.02;letter-spacing:-.045em;font-weight:800;color:#fff}
+.sl-art{position:absolute;right:0;bottom:0;top:0;width:46%;display:flex;align-items:flex-end;justify-content:center}
+.sl-art svg{width:min(100%,380px);height:auto;max-height:100%}
+.sl-start{position:absolute;right:0;bottom:0;background:#e8590c;color:#fff;font-weight:800;font-size:clamp(15px,2.6vw,24px);letter-spacing:.02em;text-transform:uppercase;line-height:1.15;padding:14px clamp(18px,4vw,44px) 14px clamp(18px,3vw,34px);border-radius:12px 0 0 0;max-width:46%}
+.sl-hero:hover .sl-start,.sl-hero:focus-visible .sl-start{background:#c2410c}
+.sl-hero:focus-visible{outline:3px solid #e8590c;outline-offset:3px}
+.sl-h{text-align:center;font-size:clamp(22px,3.4vw,32px);letter-spacing:-.03em;margin:34px 0 18px}
+.sl-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.sl-tiles div{background:#0b5228;color:#fff;border-radius:10px;min-height:92px;padding:16px 14px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;font-size:clamp(15px,2.4vw,19px);line-height:1.3}
+.sl-steps{display:grid;gap:12px;grid-template-columns:1fr}
+.sl-steps div{border:1.5px solid rgba(11,82,40,.35);border-radius:12px;padding:18px 18px 18px 64px;position:relative}
+.sl-steps b{position:absolute;left:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#e8590c;color:#fff;display:grid;place-items:center;font-size:17px}
+.sl-steps strong{display:block;margin-bottom:4px;font-size:17px}
+.sl-steps span{opacity:.85;font-size:15px;line-height:1.45}
+.sl-cta{margin-top:34px;border-radius:14px;background:#e8590c;color:#fff;padding:26px clamp(18px,4vw,40px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.sl-cta h2{margin:0;font-size:clamp(22px,3.4vw,30px);letter-spacing:-.03em;color:#fff}
+.sl-cta p{margin:6px 0 0;color:#fff;opacity:.92}
+.sl-cta a{background:#fff;color:#0b5228;font-weight:800;border-radius:10px;padding:14px 26px;text-decoration:none;white-space:nowrap}
+.sl-cta a:hover{background:#0b5228;color:#fff}
+.sl-cta a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:760px){
+  .sl-hero{min-height:340px}
+  .sl-tiles{grid-template-columns:repeat(3,1fr);gap:16px}
+  .sl-tiles div{min-height:120px}
+  .sl-steps{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:520px){.sl-hero{min-height:250px}.sl-copy{width:66%;padding-left:18px}.sl-art{width:38%}.sl-art svg{max-height:78%}}

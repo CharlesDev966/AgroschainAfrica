@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /supplier
+Disallow: /inventory
+Sitemap: https://valuevillemall.com/sitemap.xml

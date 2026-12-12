@@ -1,0 +1,383 @@
+/* Admin console look: mint pill tabs with counts, big-number stat cards, 2 columns on phones.
+   Modelled on the Nuasa library dashboard. Scoped to #adm so the shop pages are untouched. */
+body:has(#adm) {
+  background: #f4f9f5;
+}
+
+body:has(#adm) main > .blk {
+  padding-top: 18px;
+}
+
+.nd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.nd-top h1 {
+  margin: 0;
+  font: 800 clamp(26px, 6vw, 36px)/1.1 "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  color: #0c1f14;
+  letter-spacing: -.02em;
+}
+
+.nd-back {
+  flex: none;
+  padding: 12px 20px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  background: #fff;
+  color: #0c1f14;
+  font: 600 16px "Geist", system-ui, sans-serif;
+  text-decoration: none;
+}
+
+#adm .tabs3 {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -16px 22px;
+  padding: 12px 16px;
+  border-top: 1.5px solid #d6e7dc;
+  border-bottom: 1.5px solid #d6e7dc;
+  scrollbar-width: none;
+}
+
+#adm .tabs3::-webkit-scrollbar {
+  display: none;
+}
+
+#adm .tabs3 button {
+  flex: none;
+  padding: 14px 20px;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: #4a5a50 !important;
+  font: 500 18px "Geist", system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+#adm .tabs3 button i {
+  margin-left: 8px;
+  font-style: normal;
+  color: #6a7a70;
+}
+
+#adm .tabs3 button.on {
+  background: #c8ebd5 !important;
+  color: #0c1f14 !important;
+  font-weight: 700;
+}
+
+#adm .tabs3 button.on i {
+  color: #2d5a40;
+}
+
+#adm .tabs3 a.invlink {
+  flex: none;
+  align-self: center;
+  padding: 14px 16px;
+  color: #0b5228;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#adm .nd-h {
+  margin: 8px 0 20px;
+  font: 800 clamp(32px, 8vw, 44px)/1.05 "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  color: #0c1f14;
+  letter-spacing: -.02em;
+}
+
+#adm .nd-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 900px) {
+  #adm .nd-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+#adm .nd-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 140px;
+  padding: 22px 24px;
+  border: 1.5px solid #cfe5d6;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #f7fcf9 0%, #fff 70%);
+}
+
+#adm .nd-card.tint {
+  background: linear-gradient(135deg, #e0f3e6 0%, #f1faf4 80%);
+}
+
+#adm .nd-card span {
+  color: #3f5247;
+  font: 400 17px/1.4 "Geist", system-ui, sans-serif;
+}
+
+#adm .nd-card b {
+  display: block;
+  color: #0c1f14;
+  font: 800 clamp(40px, 11vw, 54px)/1 "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  letter-spacing: -.02em;
+}
+
+#adm .nd-card b.sm {
+  font-size: clamp(24px, 6.4vw, 32px);
+}
+
+/* prices tab */
+.pxbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.pxbar input {
+  flex: 1 1 260px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.pxbar select {
+  flex: 0 1 240px;
+  min-height: 48px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  background: #fff;
+  padding: 0 12px;
+}
+
+.pxt .pxi {
+  width: 120px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 10px;
+  background: #fff;
+  font-size: 15px;
+}
+
+.pxt .pxi:disabled {
+  background: #eef3ef;
+  color: #8a988f;
+}
+
+.pxt tr.chg td {
+  background: #fff8e6;
+}
+
+.pxt td {
+  vertical-align: middle;
+}
+
+/* product form: installation + AI clean-up */
+.insf {
+  margin: 12px 0;
+  padding: 14px;
+  border: 1.5px solid #f4b88c;
+  border-radius: 14px;
+  background: #fff6ee;
+}
+
+.aiimg {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 14px;
+  background: #f4faf6;
+}
+
+.aiimg h3 {
+  margin: 0 0 6px;
+}
+
+.aicg {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.aicg figure {
+  margin: 0;
+  padding: 8px;
+  border: 1.5px solid #cfe5d6;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.aicg img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.aicg figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+  font-weight: 700;
+}
+
+/* subcategory manager */
+.scbox {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1.5px solid #cfe5d6;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.scbox > summary {
+  cursor: pointer;
+  font: 800 20px "Bricolage Grotesque", "Geist", system-ui, sans-serif;
+  color: #0c1f14;
+}
+
+.scbox[open] > summary {
+  margin-bottom: 8px;
+}
+
+.scr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.scr input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 16px;
+}
+
+.scr small {
+  flex: none;
+  color: #5b6b61;
+  white-space: nowrap;
+}
+
+.scr .mv {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.scr .mv button {
+  width: 30px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid #b9dcc5;
+  border-radius: 6px;
+  background: #f4faf6;
+  color: #0c1f14;
+  line-height: 1;
+}
+
+.scr .mv button:disabled {
+  opacity: .35;
+}
+
+.scr.del {
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fdeceb;
+  color: #7a1409;
+}
+
+.scr.del select {
+  margin-left: 4px;
+  max-width: 100%;
+}
+
+.scadd {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.scadd input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #b9dcc5;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+#adm .scbox,
+#adm .scbox * {
+  box-sizing: border-box;
+}
+
+#adm .scbox {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#adm .scbox select,
+#adm .scbox label {
+  width: 100%;
+  max-width: 100%;
+}
+
+#adm .scbox .scr small {
+  font-size: 12px;
+}
+
+#adm .scbox .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#adm .scbox .scr button[data-rm],
+#adm .scbox .scr button[data-undo] {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 12px;
+}
+
+#adm .scbox .scr button[data-rm] {
+  width: 40px;
+  padding: 0;
+}
+
+#adm .scbox .scr input {
+  padding: 0 8px;
+  font-size: 15px;
+}

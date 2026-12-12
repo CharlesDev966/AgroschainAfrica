@@ -1,0 +1,277 @@
+/* ValueVille MALL dark theme. Loaded last. Active when <html data-theme="dark"> (see theme.js). */
+/* toggle button: show the icon for the theme you would switch to */
+#thm .i-sun {
+  display: none;
+}
+
+html[data-theme="dark"] #thm .i-sun {
+  display: block;
+}
+
+html[data-theme="dark"] #thm .i-moon {
+  display: none;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ora-bg: #121413;
+  --ora-surface: #1b1e1c;
+  --ora-text: #ecece9;
+  --ora-text-muted: #a2a8a3;
+  --ora-border: #2f3430;
+  --ora-icon-grey: #98a09a;
+  --ora-chevron-grey: #a2a8a3;
+  --ora-cta-bg: #12803f;
+  --ora-cta-text: #fff;
+  --ora-price: #ecece9;
+  --ora-hot: #ff7a4d;
+  --vv-green: #12803f;
+  --vv-green-dark: #0d5f2f;
+  --ora-shadow-card: none;
+  --paper: #121413;
+  --sf: #1b1e1c;
+  --mist: #232725;
+  --ln: #2f3430;
+  --ink: #ecece9;
+  --hi: #ffffff;
+  --tx: #cfd4d0;
+  --mut: #a2a8a3;
+  --g: #12803f;
+  --gl: #6fdc9c;
+  --gd: #0d5f2f;
+  --cta: #12803f;
+  --ctah: #0d5f2f;
+  --panel: #1b1e1c;
+  --dk-link: #6fdc9c;
+}
+
+html[data-theme="dark"] body {
+  background: var(--ora-bg);
+  color: var(--ora-text);
+}
+
+/* surfaces that were hard-coded white */
+html[data-theme="dark"] :is(.ora-note,.hd,.res,.cats,.feat,.pc,.heart,.rv,.rv-fm,.menu,.drawer,.subs a,.menu .mh, .vc-p,.pdp-tabs,.pdp-sticky,.faq2 details,.pdp .heart.big,.mega,.sov,.chip2,.btn.ghost,.m-hi .m-b a+a,.menu .ms a:hover,.search:focus-within) {
+  background: var(--ora-bg);
+  color: var(--ora-text);
+}
+
+html[data-theme="dark"] :is(.pc,.feat,.rv,.rv-fm,.faq2 details) {
+  background: var(--ora-surface);
+}
+
+html[data-theme="dark"] .pc:hover {
+  background: var(--ora-surface);
+  border-color: #5a615c;
+}
+
+html[data-theme="dark"] .hero {
+  background: var(--ora-surface);
+}
+
+html[data-theme="dark"] .feat {
+  background: var(--ora-bg);
+}
+
+html[data-theme="dark"] :is(.pil,.ft,.ora-app,.search,.spec th,.tags span,.pdp #buy,.menu .ms) {
+  background: var(--ora-surface);
+}
+
+html[data-theme="dark"] .ora-x:hover {
+  background: #ffffff1a;
+  color: var(--ora-text);
+}
+
+html[data-theme="dark"] .res,
+html[data-theme="dark"] .drawer,
+html[data-theme="dark"] .pdp-sticky,
+html[data-theme="dark"] .vc-p {
+  box-shadow: 0 0 24px rgba(0, 0, 0, .5);
+}
+
+html[data-theme="dark"] .res a:hover,
+html[data-theme="dark"] .menu>a:hover,
+html[data-theme="dark"] .menu .mt:hover {
+  background: var(--ora-surface);
+}
+
+html[data-theme="dark"] .search input {
+  color: var(--ora-text);
+}
+
+/* product photos stay on a white stage */
+html[data-theme="dark"] :is(.pc>a>img,.pc>img,.pc img,.pdp .gmain>img,.pdp .gal img,.vt-i,.pr2 img,.orow img,.it img,.dimg,.th3 img,.gal2>img) {
+  background: #fff !important;
+}
+
+html[data-theme="dark"] .vt-i {
+  border-color: var(--ora-border);
+}
+
+html[data-theme="dark"] .feat img {
+  background: #fff;
+  border-radius: 12px;
+}
+
+/* green used as text needs a lighter tint on dark */
+html[data-theme="dark"] :is(.btn.ghost,.va,.menu h5 a,.menu .mc.open>a,.menu .mc.open .mt,.menu .ms a.all,.mega-g>a:hover, .vt:hover b,.sov .clr,.chip2:hover,.m-hi>a,nav.cats .w>a.on,nav.cats .mega .va,.crumb a,.pdp-save span,.pdp .rm,.pdp .info>small) {
+  color: var(--dk-link);
+}
+
+html[data-theme="dark"] .btn.ghost {
+  border-color: var(--dk-link);
+  background: transparent;
+}
+
+html[data-theme="dark"] .btn.ghost:hover {
+  background: var(--ora-surface);
+}
+
+html[data-theme="dark"] .m-hi .m-b a+a {
+  border-color: var(--dk-link);
+  color: var(--dk-link);
+}
+
+html[data-theme="dark"] .chip2:hover {
+  border-color: var(--dk-link);
+}
+
+html[data-theme="dark"] a {
+  --link: var(--dk-link);
+}
+
+html[data-theme="dark"] .pr,
+html[data-theme="dark"] .pr.big {
+  color: var(--ora-text);
+}
+
+/* header: logo art has dark lettering, so give it a light plate (as in the footer) */
+html[data-theme="dark"] :is(.hd,.menu .mh) .logo-full {
+  background: #fff;
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+
+html[data-theme="dark"] .hd {
+  border-bottom-color: var(--vv-green);
+}
+
+html[data-theme="dark"] .ic:hover {
+  color: var(--ora-text);
+}
+
+html[data-theme="dark"] #thm {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* forms */
+html[data-theme="dark"] :is(input[type=text],input[type=email],input[type=password],input[type=tel],input[type=number],input[type=date],input[type=search],select,textarea,.nl input) {
+  background: var(--ora-surface);
+  color: var(--ora-text);
+  border-color: var(--ora-border);
+}
+
+html[data-theme="dark"] ::placeholder {
+  color: #7f8680;
+}
+
+html[data-theme="dark"] .nl input {
+  background: var(--ora-surface);
+  color: var(--ora-text);
+}
+
+/* status chips */
+html[data-theme="dark"] .chip.ok {
+  background: #12351f;
+  color: #8be8ae;
+}
+
+html[data-theme="dark"] .chip.am {
+  background: #3a2a10;
+  color: #ffc46b;
+}
+
+html[data-theme="dark"] .chip.rd {
+  background: #3a1414;
+  color: #ff9a9a;
+}
+
+html[data-theme="dark"] .vc-b.agent {
+  background: #2a1f16;
+  color: #ffe3cc;
+  border-color: #4a3524;
+}
+
+html[data-theme="dark"] .vc-nt {
+  background: #2a2216;
+  color: #ffb066;
+}
+
+/* footer */
+html[data-theme="dark"] .ft {
+  border-top-color: var(--ora-border);
+}
+
+html[data-theme="dark"] .ft a {
+  color: var(--ora-text-muted);
+}
+
+html[data-theme="dark"] .ft a:hover {
+  color: var(--ora-text);
+}
+
+/* modal and popups built by topspot.js */
+html[data-theme="dark"] .vmod-c {
+  background: var(--ora-surface);
+  color: var(--ora-text);
+  border-color: var(--ora-border);
+}
+
+/* fixes found while checking pages */
+html[data-theme="dark"] .feat img {
+  mix-blend-mode: normal;
+}
+
+html[data-theme="dark"] .search button {
+  background: var(--vv-green);
+  color: #fff;
+}
+
+html[data-theme="dark"] .search button:hover {
+  background: var(--vv-green-dark);
+}
+
+html[data-theme="dark"] .ft a.ft-get {
+  color: #111;
+}
+
+html[data-theme="dark"] .toast {
+  background: #2b302c;
+  color: #fff;
+  border: 1px solid var(--ora-border);
+}
+
+html[data-theme="dark"] .vc-h {
+  background: #0b0d0c;
+  color: #fff;
+}
+
+html[data-theme="dark"] .vc-l {
+  background: #000;
+  border-color: var(--ora-border);
+}
+
+html[data-theme="dark"] .vc-b.me {
+  background: var(--vv-green);
+  color: #fff;
+}
+
+html[data-theme="dark"] .btn.dkb,
+html[data-theme="dark"] .dkb,
+html[data-theme="dark"] .cx .btn:not(.ghost) {
+  background: var(--vv-green);
+  color: #fff;
+  border-color: var(--vv-green);
+}

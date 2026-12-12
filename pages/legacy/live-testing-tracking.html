@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Track Your Order | ValueVille MALL</title>
+    <meta name="description" content="See your product tested before it ships, then track your order from payment to your door.">
+    <link rel="canonical" href="https://valuevillemall.com/live-testing-tracking">
+    <meta property="og:title" content="Order Tracking | ValueVille MALL">
+    <meta property="og:description" content="See your product tested before it ships, then track your order from payment to your door.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#0b5228">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <script src="/js/theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap"></noscript>
+    <link rel="stylesheet" href="/css/pages/live-testing-tracking.css?v=1">
+      <link rel="icon" type="image/svg+xml" href="/img/logo-mark.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="shortcut icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/css/vv-fix.css?v=f4">
+</head>
+  <body>
+    <div class="strip">
+      <span>Pay in full or in instalments</span><span>Every product live tested</span><span>Track your order</span>
+    </div>
+    <header class="hd">
+      <div class="w hd-in">
+        <button class="burger" aria-label="Open menu" onclick="vvMenu(true)"><b></b><b></b><b></b></button><a class="logo" href="/"><img class="logo-full" src="/img/logo.svg" alt="ValueVille MALL – Cart it, Love it" width="142" height="44"></a>
+        <form class="search" action="/" onsubmit="return vvSearch(event)">
+          <input id="q" type="search" placeholder="Search products, brands and categories" aria-label="Search"><button>Search</button>
+        </form>
+        <a class="ic" href="/wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-9.3-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg><i id="wc">0</i><span>Wishlist</span></a><a class="ic" id="acct" href="/login"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="an">Login</span></a><button class="ic" id="thm" onclick="vvTheme()" aria-label="Switch between light and dark mode"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg><span>Theme</span></button><button class="ic" onclick="vvCart(true)" aria-label="Cart"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><i id="cc">0</i><span>Cart</span></button>
+      </div>
+    </header>
+    <div id="mask" onclick="vvMenu(false)"></div>
+    <aside id="menu" class="menu" aria-hidden="true">
+      <div class="mh">
+        <a class="logo" href="/"><img class="logo-full" src="/img/logo.svg" alt="ValueVille MALL – Cart it, Love it" width="142" height="44"></a><button onclick="vvMenu(false)" aria-label="Close menu">×</button>
+      </div>
+      <h5>My account</h5>
+      <a href="/account">Dashboard</a><a href="/account/orders">Orders</a><a href="/account/installments">Installment plans</a><a href="/wishlist">Wishlist</a><a id="admlink" href="#" hidden>Staff area</a>
+      <h5>Our categories <a href="/shop">See all</a></h5>
+      <a href="/electronics">Electronics</a><a href="/cookware-kitchen-appliances">Cookware &amp; Kitchen Appliances</a><a href="/home-appliances">Home Appliances</a><a href="/phones-tablets-accessories">Phones, Tablets &amp; Accessories</a><a href="/computing">Computing</a><a href="/furniture">Furniture</a><a href="/fashion">Fashion</a><a href="/baby-products">Baby Products</a><a href="/gaming">Gaming</a><a href="/sport-outdoors">Sport &amp; Outdoors</a><a href="/books-stationery">Books &amp; Stationery</a><a href="/smart-gadget">Smart Gadget</a><a href="/automobile">Automobile</a><a href="/health-beauty">Health &amp; Beauty</a><a href="/groceries-supermarket">Groceries &amp; Supermarket</a><a href="/more-items">More Items</a>
+      <h5>Our services</h5>
+      <a href="/live-testing-tracking">Order Tracking</a><a href="/installment-plan">Installment Plan</a><a href="/real-estate">Real Estate <em>Soon</em></a><a href="/catering">Catering <em>Soon</em></a><a href="/confectioneries">Confectioneries <em>Soon</em></a>
+      <p class="note">More services as we grow.</p>
+      <h5>Help</h5>
+      <a href="/shop">Shop all products</a><a href="/about">About us</a><a href="/contact">Contact us</a><a id="inst" href="#" onclick="vvInstall();return false" hidden>Install the ValueVille app</a><a href="/terms">Terms &amp; Conditions</a>
+    </aside>
+    <main>
+      <section class="w blk doc" id="track">
+        <h1>Track your order</h1>
+        <p class="lead">Follow your order all the way to your door.</p>
+        <h2>Track your order</h2>
+        <p>Enter the tracking code from checkout and the phone number on the order. You can also find your orders in your <a href="/account/orders">account</a>.</p>
+        <form id="tf" class="tf">
+          <input name="code" placeholder="Tracking code, e.g. VX7K2P" required><input name="phone" type="tel" placeholder="Phone number" required><button class="btn">Track</button>
+        </form>
+        <div id="tr"></div>
+      </section>
+    </main>
+    <footer class="ft">
+      <div class="w ft-in">
+        <div>
+          <a class="logo" href="/"><img class="logo-full" src="/img/logo.svg" alt="ValueVille MALL – Cart it, Love it" width="142" height="44"></a>
+          <p>Cart it, Love it! Genuine products for homes and businesses in Uyo, delivered across Akwa Ibom State.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="/electronics">Electronics</a><a href="/cookware-kitchen-appliances">Cookware &amp; Kitchen Appliances</a><a href="/home-appliances">Home Appliances</a><a href="/phones-tablets-accessories">Phones, Tablets &amp; Accessories</a><a href="/computing">Computing</a><a href="/furniture">Furniture</a><a href="/fashion">Fashion</a><a href="/baby-products">Baby Products</a>
+        </div>
+        <div>
+          <h4>More</h4>
+          <a href="/gaming">Gaming</a><a href="/sport-outdoors">Sport &amp; Outdoors</a><a href="/books-stationery">Books &amp; Stationery</a><a href="/smart-gadget">Smart Gadget</a><a href="/automobile">Automobile</a><a href="/health-beauty">Health &amp; Beauty</a><a href="/groceries-supermarket">Groceries &amp; Supermarket</a><a href="/more-items">More Items</a>
+        </div>
+      </div>
+      <div class="w ft-b">
+        © 2026 ValueVille MALL. <a href="/terms">Terms &amp; Conditions</a>. <a href="mailto:valuevillemall@gmail.com">valuevillemall@gmail.com</a>
+      </div>
+    </footer>
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="dr-h"><b>Shopping Cart</b><button onclick="vvCart(false)" aria-label="Close">×</button></div>
+      <div id="items"></div>
+      <div id="co">
+        <div class="dsub">
+          <label class="dall"><button type="button" id="dall" class="dck" onclick="vvSelAll()" aria-label="Select all"></button> ALL</label>
+          <div class="dtot"><small>Subtotal</small><b id="dsub">₦0</b></div>
+        </div>
+        <a class="btn ghost" href="/cart">Back to Cart</a><button type="button" class="btn dkb" onclick="vvCheckout()">Checkout</button>
+      </div>
+    </aside>
+    <div id="toast" class="toast"></div>
+    <script src="/js/pages/live-testing-tracking.js"></script>
+  </body>
+</html>

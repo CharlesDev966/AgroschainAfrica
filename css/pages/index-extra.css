@@ -1,0 +1,202 @@
+/* Used by: index.html
+   Extracted from an inline <style> block. */
+
+[hidden] {
+  display: none !important;
+}
+
+.spn {
+  background: #e6f4ea;
+  border: 1px solid #bfe0c8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #14231a;
+}
+
+.spn .bar {
+  height: 8px;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 6px 0;
+}
+
+.spn .bar b {
+  display: block;
+  height: 100%;
+  background: #075c36;
+}
+
+/* "Just added" heading: green */
+#newp .sh h2 {
+  color: var(--vv-green, #0b5228);
+}
+
+/* "New arrival" badge on the Just added cards: always brand orange */
+#newp .pc .nb {
+  background: var(--vv-orange, #f26a1b) !important;
+  border-color: var(--vv-orange, #f26a1b) !important;
+  color: #fff !important;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* ===== "Start shopping" call-to-action button ===== */
+a.btn.btn-start {
+  position: relative;
+  overflow: hidden;
+  gap: 12px !important;
+  min-height: 52px !important;
+  padding: 0 8px 0 26px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: linear-gradient(180deg, #12803f, #0b5228) !important;
+  color: #fff !important;
+  font: 700 16px/1 var(--ora-font-sans, inherit) !important;
+  letter-spacing: -.01em;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .22), 0 8px 20px -8px rgb(11 82 40 / .65) !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+
+/* soft shine that sweeps across on hover */
+a.btn.btn-start::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / .28), transparent);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+  pointer-events: none;
+}
+
+a.btn.btn-start .bs-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--vv-orange, #f26a1b);
+  color: #fff;
+  flex: none;
+  transition: transform .25s ease;
+}
+
+a.btn.btn-start .bs-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+a.btn.btn-start:hover:not(:disabled) {
+  background: linear-gradient(180deg, #16934a, #0d6330) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 14px 26px -10px rgb(11 82 40 / .75) !important;
+}
+
+a.btn.btn-start:hover::before { left: 120%; }
+a.btn.btn-start:hover .bs-arrow { transform: translateX(3px); }
+a.btn.btn-start:active { transform: none !important; }
+
+a.btn.btn-start:focus-visible {
+  outline: 3px solid var(--vv-orange, #f26a1b);
+  outline-offset: 3px;
+}
+
+/* on the orange band: white button, green text, green arrow */
+.band a.btn.btn-start {
+  background: #fff !important;
+  color: #0b5228 !important;
+  box-shadow: 0 8px 20px -8px rgb(0 0 0 / .35) !important;
+}
+
+.band a.btn.btn-start:hover:not(:disabled) {
+  background: #fff !important;
+  box-shadow: 0 14px 26px -10px rgb(0 0 0 / .45) !important;
+}
+
+.band a.btn.btn-start::before {
+  background: linear-gradient(100deg, transparent, rgb(242 106 27 / .18), transparent);
+}
+
+.band a.btn.btn-start .bs-arrow { background: #0b5228; }
+
+@media (max-width: 480px) {
+  /* full width, text truly centered (matches the button below), arrow pinned right */
+  .hero a.btn.btn-start {
+    width: 100%;
+    justify-content: center;
+    padding: 0 58px !important;
+  }
+  .hero a.btn.btn-start .bs-arrow {
+    position: absolute;
+    right: 7px;
+    top: 50%;
+    margin-top: -19px;
+  }
+  .hero a.btn.btn-start:hover .bs-arrow { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.btn.btn-start,
+  a.btn.btn-start::before,
+  a.btn.btn-start .bs-arrow { transition: none !important; }
+}
+
+/* ===== Hero CTA: flat deep-green pill, large, centred text, orange arrow ===== */
+.hero a.btn.btn-start {
+  background: #285a35 !important;
+  min-height: 58px !important;
+  font: 600 19px/1 var(--ora-font-sans, inherit) !important;
+  letter-spacing: -.005em;
+  box-shadow: 0 14px 28px -14px rgb(40 90 53 / .55) !important;
+}
+
+.hero a.btn.btn-start:hover:not(:disabled) {
+  background: #2f6a3e !important;
+  box-shadow: 0 18px 30px -14px rgb(40 90 53 / .65) !important;
+}
+
+.hero a.btn.btn-start .bs-arrow {
+  width: 48px;
+  height: 48px;
+  background: #f07236;
+}
+
+.hero a.btn.btn-start .bs-arrow svg { width: 22px; height: 22px; }
+
+/* the small down-chevron only shows on phones */
+.hero .btn.ghost .bs-chev { display: none; }
+
+@media (max-width: 640px) {
+  .hero a.btn.btn-start {
+    width: 100%;
+    justify-content: center;
+    padding: 0 66px !important;
+  }
+  .hero a.btn.btn-start .bs-arrow {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    margin-top: -24px;
+  }
+
+  /* "Browse all products" becomes a quiet green text link with a chevron */
+  .hero .row { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 14px; width: 100%; max-width: 100%; justify-self: stretch; }
+  .hero a.btn.ghost {
+    width: auto !important;
+    align-self: center;
+    min-height: 40px !important;
+    padding: 0 6px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #285a35 !important;
+    font: 600 17px/1 var(--ora-font-sans, inherit) !important;
+    gap: 8px;
+  }
+  .hero a.btn.ghost:hover { background: transparent !important; transform: none !important; text-decoration: underline; }
+  .hero .btn.ghost .bs-chev { display: inline-block; width: 18px; height: 18px; }
+}

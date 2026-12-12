@@ -1,0 +1,263 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/supplier-signup",
+      "destination": "/supplier",
+      "permanent": false
+    },
+    {
+      "source": "/live-testing",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
+      "source": "/live-testing-tracking",
+      "destination": "/track",
+      "permanent": true
+    },
+    {
+      "source": "/account",
+      "destination": "/cart",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/icons/icon-192.png"
+    },
+    {
+      "source": "/shop",
+      "destination": "/pages/shop/shop"
+    },
+    {
+      "source": "/product",
+      "destination": "/pages/shop/product"
+    },
+    {
+      "source": "/cart",
+      "destination": "/pages/shop/cart"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/pages/shop/checkout"
+    },
+    {
+      "source": "/installment-plan",
+      "destination": "/pages/shop/installment-plan"
+    },
+    {
+      "source": "/track",
+      "destination": "/pages/shop/track"
+    },
+    {
+      "source": "/wishlist",
+      "destination": "/pages/shop/wishlist"
+    },
+    {
+      "source": "/electronics",
+      "destination": "/pages/categories/electronics"
+    },
+    {
+      "source": "/cookware-kitchen-appliances",
+      "destination": "/pages/categories/cookware-kitchen-appliances"
+    },
+    {
+      "source": "/home-appliances",
+      "destination": "/pages/categories/home-appliances"
+    },
+    {
+      "source": "/phones-tablets-accessories",
+      "destination": "/pages/categories/phones-tablets-accessories"
+    },
+    {
+      "source": "/computing",
+      "destination": "/pages/categories/computing"
+    },
+    {
+      "source": "/furniture",
+      "destination": "/pages/categories/furniture"
+    },
+    {
+      "source": "/fashion",
+      "destination": "/pages/categories/fashion"
+    },
+    {
+      "source": "/baby-products",
+      "destination": "/pages/categories/baby-products"
+    },
+    {
+      "source": "/gaming",
+      "destination": "/pages/categories/gaming"
+    },
+    {
+      "source": "/sport-outdoors",
+      "destination": "/pages/categories/sport-outdoors"
+    },
+    {
+      "source": "/books-stationery",
+      "destination": "/pages/categories/books-stationery"
+    },
+    {
+      "source": "/smart-gadget",
+      "destination": "/pages/categories/smart-gadget"
+    },
+    {
+      "source": "/automobile",
+      "destination": "/pages/categories/automobile"
+    },
+    {
+      "source": "/health-beauty",
+      "destination": "/pages/categories/health-beauty"
+    },
+    {
+      "source": "/groceries-supermarket",
+      "destination": "/pages/categories/groceries-supermarket"
+    },
+    {
+      "source": "/more-items",
+      "destination": "/pages/categories/more-items"
+    },
+    {
+      "source": "/catering",
+      "destination": "/pages/categories/catering"
+    },
+    {
+      "source": "/confectioneries",
+      "destination": "/pages/categories/confectioneries"
+    },
+    {
+      "source": "/real-estate",
+      "destination": "/pages/categories/real-estate"
+    },
+    {
+      "source": "/qasa-rechargeable-fan-16",
+      "destination": "/pages/products/qasa-rechargeable-fan-16"
+    },
+    {
+      "source": "/ox-rechargeable-standing-fan-18",
+      "destination": "/pages/products/ox-rechargeable-standing-fan-18"
+    },
+    {
+      "source": "/rechargeable-table-fan-12",
+      "destination": "/pages/products/rechargeable-table-fan-12"
+    },
+    {
+      "source": "/wall-fan-18",
+      "destination": "/pages/products/wall-fan-18"
+    },
+    {
+      "source": "/binatone-ceiling-fan-56",
+      "destination": "/pages/products/binatone-ceiling-fan-56"
+    },
+    {
+      "source": "/login",
+      "destination": "/pages/auth/login"
+    },
+    {
+      "source": "/signup",
+      "destination": "/pages/auth/signup"
+    },
+    {
+      "source": "/about",
+      "destination": "/pages/info/about"
+    },
+    {
+      "source": "/contact",
+      "destination": "/pages/info/contact"
+    },
+    {
+      "source": "/terms",
+      "destination": "/pages/info/terms"
+    },
+    {
+      "source": "/sell",
+      "destination": "/pages/info/sell"
+    },
+    {
+      "source": "/admin",
+      "destination": "/pages/admin/admin"
+    },
+    {
+      "source": "/supplier",
+      "destination": "/pages/admin/supplier"
+    },
+    {
+      "source": "/supplier-signup",
+      "destination": "/pages/admin/supplier-signup"
+    },
+    {
+      "source": "/inventory",
+      "destination": "/pages/admin/inventory"
+    },
+    {
+      "source": "/live-testing",
+      "destination": "/pages/legacy/live-testing"
+    },
+    {
+      "source": "/live-testing-tracking",
+      "destination": "/pages/legacy/live-testing-tracking"
+    },
+    {
+      "source": "/account/addresses",
+      "destination": "/pages/account/addresses"
+    },
+    {
+      "source": "/account/coupons",
+      "destination": "/pages/account/coupons"
+    },
+    {
+      "source": "/account/installments",
+      "destination": "/pages/account/installments"
+    },
+    {
+      "source": "/account/orders",
+      "destination": "/pages/account/orders"
+    },
+    {
+      "source": "/account/payments",
+      "destination": "/pages/account/payments"
+    },
+    {
+      "source": "/account/points",
+      "destination": "/pages/account/points"
+    },
+    {
+      "source": "/account/profile",
+      "destination": "/pages/account/profile"
+    },
+    {
+      "source": "/account/reviews",
+      "destination": "/pages/account/reviews"
+    },
+    {
+      "source": "/spin",
+      "destination": "/pages/spin"
+    },
+    {
+      "source": "/supa/:path*",
+      "destination": "https://asgboqvwrbeaeylexryt.supabase.co/:path*"
+    }
+  ],
+  "functions": {
+    "api/ai-product.js": {
+      "maxDuration": 30
+    },
+    "api/ai-image.js": {
+      "maxDuration": 60
+    }
+  }
+}

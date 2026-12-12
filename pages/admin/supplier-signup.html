@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta property="og:image" content="https://valuevillemall.vercel.app/img/og-logo.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ValueVille MALL - Cart it, Love it">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://valuevillemall.vercel.app/img/og-logo.png">
+    <title>Become a Supplier - Vendor Registration | ValueVille MALL</title>
+    <meta name="description" content="Join the ValueVille Mall marketplace. Fill the vendor registration form to sell your products.">
+    <link rel="canonical" href="https://valuevillemall.com/supplier-signup">
+    <meta property="og:title" content="Become a Supplier - Vendor Registration | ValueVille MALL">
+    <meta property="og:description" content="Join the ValueVille Mall marketplace. Fill the vendor registration form to sell your products.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#075c36">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Cairo:wght@400..700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Cairo:wght@400..700&display=swap"></noscript>
+    <link rel="stylesheet" href="/css/pages/supplier-signup.css?v=1">
+    <link rel="stylesheet" href="/css/tokens.css?v=vv2">
+    <link rel="stylesheet" href="/css/topspot.css?v=vv2">
+    <script src="/js/prices.js"></script>
+    <link rel="stylesheet" href="/css/store.css?v=vv2">
+    <link rel="stylesheet" href="/css/design.css?v=vv2">
+    <link rel="stylesheet" href="/css/taste.css?v=t6">
+    <script src="/js/oraimo.js" defer></script>
+    <link rel="stylesheet" href="/css/premium.css?v=p7">
+    <script src="/js/premium.js" defer></script>
+    <link rel="stylesheet" href="/css/motion.css?v=m1">
+    <script src="/js/motion.js?v=m1" defer></script>
+    <link rel="stylesheet" href="/css/grid.css?v=g1">
+      <link rel="icon" type="image/svg+xml" href="/img/logo-mark.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="shortcut icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/css/vv-fix.css?v=f4">
+</head>
+  <body>
+    <div class="ora-note" data-ora-bar="note">
+      <div class="in">
+        <div class="tx">
+          <b>Free delivery in Uyo</b> on every order. Pay in full, or in installments on items from ₦&nbsp;20,000 over 3 to 12 months.
+        </div>
+        <button class="ora-x" type="button" aria-label="Close notice"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    </div>
+    <header class="hd">
+      <div class="w hd-in">
+        <button class="burger" aria-label="Open menu" onclick="vvMenu(true)"><b></b><b></b><b></b></button><a class="logo" href="/"><img class="logo-full" src="/img/logo.svg" alt="ValueVille MALL – Cart it, Love it" width="142" height="44"></a>
+        <nav class="mainnav" aria-label="Main">
+          <a href="/">Home</a><a href="/shop">Shop</a><a href="/installment-plan">Instalments</a><a href="/track">Track order</a><a href="/about">About</a><a href="/contact">Contact</a>
+        </nav>
+        <form class="search" action="/" onsubmit="return vvSearch(event)">
+          <input id="q" type="search" placeholder="Search products, brands and categories" aria-label="Search"><button>Search</button>
+        </form>
+        <button class="ic sbtn" type="button" aria-label="Search" onclick="vvSrch()"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg></button><a class="ic" href="/wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9.2C1.8 7.6 3.700 4.500 7 4.500c2 0 3.500 1 5 3 1.500-2 3-3 5-3 3.300 0 5.200 3.100 4 6.300C19 15.600 12 20 12 20z"/></svg><i id="wc">0</i><span>Wishlist</span></a><a class="ic" id="acct" href="/login"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span id="an">Login</span></a><button class="ic" onclick="vvCart(true)" aria-label="Cart"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 016 0"/></svg><i id="cc">0</i><span>Cart</span></button>
+      </div>
+    </header>
+    <div id="mask" onclick="vvMenu(false)"></div>
+    <aside id="menu" class="menu" aria-hidden="true">
+      <div class="mh">
+        <a class="logo" href="/"><img class="logo-full" src="/img/logo.svg" alt="ValueVille MALL – Cart it, Love it" width="142" height="44"></a><button onclick="vvMenu(false)" aria-label="Close menu">×</button>
+      </div>
+      <div class="mq">
+        <a href="/">Home</a><a href="/shop">Shop all</a><a href="/track">Track order</a><a href="/installment-plan">Instalments</a><a href="/about">About us</a><a href="/contact">Contact</a>
+      </div>
+      <h5>My account</h5>
+      <a href="/account/orders">Orders</a><a href="/account/installments">Installment plans</a><a href="/wishlist">Wishlist</a><a id="admlink" href="#" hidden>Staff area</a>
+      <h5>Our categories <a href="/shop">See all</a></h5>
+      <a href="/electronics">Electronics</a><a href="/cookware-kitchen-appliances">Cookware &amp; Kitchen Appliances</a><a href="/home-appliances">Home Appliances</a><a href="/phones-tablets-accessories">Phones, Tablets &amp; Accessories</a><a href="/computing">Computing</a><a href="/furniture">Furniture</a><a href="/fashion">Fashion</a><a href="/baby-products">Baby Products</a><a href="/gaming">Gaming</a><a href="/sport-outdoors">Sport &amp; Outdoors</a><a href="/books-stationery">Books &amp; Stationery</a><a href="/smart-gadget">Smart Gadget</a><a href="/automobile">Automobile</a><a href="/health-beauty">Health &amp; Beauty</a><a href="/groceries-supermarket">Groceries &amp; Supermarket</a><a href="/more-items">More Items</a>
+      <h5>Our services</h5>
+      <a href="/track">Order Tracking</a><a href="/installment-plan">Installment Plan</a><a href="/sell">Sell with us</a><a href="/real-estate">Real Estate <em>Soon</em></a><a href="/catering">Catering <em>Soon</em></a><a href="/confectioneries">Confectioneries <em>Soon</em></a>
+      <p class="note">More services as we grow.</p>
+      <h5>Help</h5>
+      <a href="/shop">Shop all products</a><a href="/about">About us</a><a href="/contact">Contact us</a><a id="inst" href="#" onclick="vvInstall();return false" hidden>Install the ValueVille app</a><a href="/terms">Terms &amp; Conditions</a>
+    </aside>
+    <main>
+      <section class="w blk doc">
+        <h1>Vendor registration</h1>
+        <p class="lead">ValueVille Mall: join our marketplace. Fill in the form below. Management reviews every application and every product before it goes live.</p>
+        <div id="vd"></div>
+        <form id="vf" class="af2" hidden style="max-width:none">
+          <h2>Business information</h2>
+          <div class="g2">
+            <label>Business name*<input name="business" required></label><label>Owner full name*<input name="owner" required></label>
+          </div>
+          <div class="g2">
+            <label>Phone number*<input name="phone" type="tel" required></label><label>Email address*<input name="email" type="email" required></label>
+          </div>
+          <div class="g2">
+            <label>Business address*<input name="address" required></label><label>City / State*<input name="city" required></label>
+          </div>
+          <div class="g2">
+            <label>Business type<input name="btype" placeholder="e.g. retailer, wholesaler, manufacturer"></label><label>CAC registration no. (if registered)<input name="cac_no"></label>
+          </div>
+          <label>Years in business<input name="years" type="number" min="0" max="100"></label>
+          <h2>Product categories</h2>
+          <p class="note">
+            Tick only the categories you sell. This is ValueVille's official product list. You must upload products under the correct Main &gt; Sub-category.
+          </p>
+          <details class="vc">
+            <summary>Electronics</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Televisions &amp; Home Theatre"> Televisions &amp; Home Theatre</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Fans &amp; Air Cooling"> Fans &amp; Air Cooling</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Air Conditioners"> Air Conditioners</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Refrigerators &amp; Freezers"> Refrigerators &amp; Freezers</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Small Kitchen Electronics"> Small Kitchen Electronics</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Laundry &amp; Ironing"> Laundry &amp; Ironing</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Power &amp; Solar"> Power &amp; Solar</label><label class="chk"><input type="checkbox" name="cat" data-m="Electronics" value="Lighting &amp; TV Accessories"> Lighting &amp; TV Accessories</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Cookware &amp; Kitchen Appliances</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Pots &amp; Pans Set"> Pots &amp; Pans Set</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Pressure &amp; Rice Cookers"> Pressure &amp; Rice Cookers</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Blenders &amp; Processors"> Blenders &amp; Processors</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Microwave, Air Fryer &amp; Ovens"> Microwave, Air Fryer &amp; Ovens</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Breakfast Makers"> Breakfast Makers</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Kettles &amp; Flasks"> Kettles &amp; Flasks</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Knives, Boards &amp; Utensils"> Knives, Boards &amp; Utensils</label><label class="chk"><input type="checkbox" name="cat" data-m="Cookware &amp; Kitchen Appliances" value="Storage, Cleaning &amp; Gas"> Storage, Cleaning &amp; Gas</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Home Appliances</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Air Conditioning &amp; Cooling"> Air Conditioning &amp; Cooling</label><label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Refrigeration"> Refrigeration</label><label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Laundry &amp; Cleaning"> Laundry &amp; Cleaning</label><label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Kitchen Appliances"> Kitchen Appliances</label><label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Water &amp; Air Solutions"> Water &amp; Air Solutions</label><label class="chk"><input type="checkbox" name="cat" data-m="Home Appliances" value="Power &amp; Safety"> Power &amp; Safety</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Phones, Tablets &amp; Accessories</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Smartphones - iPhone &amp; Samsung"> Smartphones - iPhone &amp; Samsung</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Smartphones - Other (Tecno, Infinix, Redmi)"> Smartphones - Other (Tecno, Infinix, Redmi)</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Tablets &amp; iPads"> Tablets &amp; iPads</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Power Banks &amp; Chargers"> Power Banks &amp; Chargers</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Earbuds &amp; Speakers"> Earbuds &amp; Speakers</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Smart Watches"> Smart Watches</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Cables &amp; Storage"> Cables &amp; Storage</label><label class="chk"><input type="checkbox" name="cat" data-m="Phones, Tablets &amp; Accessories" value="Cases, Holders &amp; Photography"> Cases, Holders &amp; Photography</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Computing</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Laptops"> Laptops</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Desktops &amp; Gaming PCs"> Desktops &amp; Gaming PCs</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Monitors &amp; Projectors"> Monitors &amp; Projectors</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Mice, Keyboards &amp; Desk"> Mice, Keyboards &amp; Desk</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Bags, Chargers &amp; Batteries"> Bags, Chargers &amp; Batteries</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Storage Devices"> Storage Devices</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Networking &amp; Power"> Networking &amp; Power</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Printers &amp; Office"> Printers &amp; Office</label><label class="chk"><input type="checkbox" name="cat" data-m="Computing" value="Accessories &amp; Maintenance"> Accessories &amp; Maintenance</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Furniture</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Living Room - Sofas"> Living Room - Sofas</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Living Room - Tables &amp; Storage"> Living Room - Tables &amp; Storage</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Dining &amp; Bar"> Dining &amp; Bar</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Bedroom - Beds &amp; Mattresses"> Bedroom - Beds &amp; Mattresses</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Bedroom - Wardrobes &amp; Dressing"> Bedroom - Wardrobes &amp; Dressing</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Office Furniture"> Office Furniture</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Plastic &amp; Outdoor"> Plastic &amp; Outdoor</label><label class="chk"><input type="checkbox" name="cat" data-m="Furniture" value="Decor &amp; Storage"> Decor &amp; Storage</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Fashion</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Men&#x27;s Clothing"> Men&#x27;s Clothing</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Men&#x27;s Underwear &amp; Accessories"> Men&#x27;s Underwear &amp; Accessories</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Women&#x27;s Clothing"> Women&#x27;s Clothing</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Women&#x27;s Underwear &amp; Accessories"> Women&#x27;s Underwear &amp; Accessories</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Footwear - Men &amp; Women"> Footwear - Men &amp; Women</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Bags &amp; Luggage"> Bags &amp; Luggage</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Watches, Glasses &amp; Jewelry"> Watches, Glasses &amp; Jewelry</label><label class="chk"><input type="checkbox" name="cat" data-m="Fashion" value="Perfume &amp; Fabrics"> Perfume &amp; Fabrics</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Baby Products</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Diapers &amp; Wipes"> Diapers &amp; Wipes</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Bathing &amp; Skincare"> Bathing &amp; Skincare</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Feeding &amp; Nursing"> Feeding &amp; Nursing</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Clothing &amp; Accessories"> Clothing &amp; Accessories</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Gear &amp; Furniture"> Gear &amp; Furniture</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Toys &amp; Learning"> Toys &amp; Learning</label><label class="chk"><input type="checkbox" name="cat" data-m="Baby Products" value="Maternity"> Maternity</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Gaming</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="PlayStation"> PlayStation</label><label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="Xbox &amp; Nintendo"> Xbox &amp; Nintendo</label><label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="Gaming PCs &amp; Chairs"> Gaming PCs &amp; Chairs</label><label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="Monitors &amp; Peripherals"> Monitors &amp; Peripherals</label><label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="VR &amp; Streaming"> VR &amp; Streaming</label><label class="chk"><input type="checkbox" name="cat" data-m="Gaming" value="Board Games &amp; Storage"> Board Games &amp; Storage</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Sport &amp; Outdoors</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Fitness - Cardio"> Fitness - Cardio</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Fitness - Strength &amp; Yoga"> Fitness - Strength &amp; Yoga</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Football &amp; Team Sports"> Football &amp; Team Sports</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Boxing &amp; Combat"> Boxing &amp; Combat</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Camping &amp; Hiking"> Camping &amp; Hiking</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Swimming &amp; Water"> Swimming &amp; Water</label><label class="chk"><input type="checkbox" name="cat" data-m="Sport &amp; Outdoors" value="Cycling, Skating &amp; Safety"> Cycling, Skating &amp; Safety</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Books &amp; Stationery</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Exams &amp; Dictionaries"> Exams &amp; Dictionaries</label><label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Self-Help &amp; Novels"> Self-Help &amp; Novels</label><label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Academic &amp; Kids Books"> Academic &amp; Kids Books</label><label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Exercise &amp; Note Books"> Exercise &amp; Note Books</label><label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Pens &amp; Pencils"> Pens &amp; Pencils</label><label class="chk"><input type="checkbox" name="cat" data-m="Books &amp; Stationery" value="Math &amp; Calculators"> Math &amp; Calculators</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>Groceries &amp; Food</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Flours &amp; Grains"> Flours &amp; Grains</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Pasta &amp; Noodles"> Pasta &amp; Noodles</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Cooking Oils"> Cooking Oils</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Tomato, Seasoning &amp; Spices"> Tomato, Seasoning &amp; Spices</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Proteins - Fresh &amp; Frozen"> Proteins - Fresh &amp; Frozen</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Milk, Beverages &amp; Breakfast"> Milk, Beverages &amp; Breakfast</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Snacks &amp; Confectionery"> Snacks &amp; Confectionery</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Drinks - Soft, Energy &amp; Alcoholic"> Drinks - Soft, Energy &amp; Alcoholic</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Cleaning &amp; Household"> Cleaning &amp; Household</label><label class="chk"><input type="checkbox" name="cat" data-m="Groceries &amp; Food" value="Fresh Tubers, Vegetables &amp; Fruits"> Fresh Tubers, Vegetables &amp; Fruits</label>
+            </div>
+          </details>
+          <details class="vc">
+            <summary>General / Other Items</summary>
+            <div class="vg">
+              <label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Home Essentials"> Home Essentials</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Kitchen &amp; Cooler"> Kitchen &amp; Cooler</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Safety &amp; Security"> Safety &amp; Security</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Tools &amp; Workshop"> Tools &amp; Workshop</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Building Materials"> Building Materials</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Garden &amp; Farm"> Garden &amp; Farm</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Pets &amp; Animal Feed"> Pets &amp; Animal Feed</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Solar &amp; Power"> Solar &amp; Power</label><label class="chk"><input type="checkbox" name="cat" data-m="General / Other Items" value="Kids Outdoor &amp; Party"> Kids Outdoor &amp; Party</label>
+            </div>
+          </details>
+          <label>If your product is not listed, specify<textarea name="other" rows="2"></textarea></label>
+          <h2>Bank details for payout</h2>
+          <div class="g2">
+            <label>Bank name*<input name="bank" required></label><label>Account name*<input name="acname" required></label>
+          </div>
+          <label>Account number*<input name="acno" inputmode="numeric" pattern="[0-9]{10}" title="10 digits" required></label>
+          <h2>Documents</h2>
+          <p class="note">Photos or PDF, up to 5 MB each. Your documents are private and only management can open them.</p>
+          <label>Valid ID (NIN, Voters Card or Passport)*<input type="file" name="id" accept="image/*,application/pdf" required></label><label>Passport photo*<input type="file" name="photo" accept="image/*" required></label><label>CAC certificate (if registered)<input type="file" name="cac" accept="image/*,application/pdf"></label>
+          <h2>Vendor responsibility and declaration</h2>
+          <ol class="vdecl">
+            <li>
+              <b>Product upload responsibility:</b> Vendors shall be solely responsible for uploading their products on the marketplace under the correct Main Category > Sub-Category as per ValueVille official classification.
+            </li>
+            <li>
+              <b>Accuracy:</b> Vendors must ensure that all product information including product name, description, price, images, and stock availability are accurate, genuine and up-to-date at all times.
+            </li>
+            <li><b>Inventory management:</b> Vendors are responsible for managing their inventory, updating stock levels, and removing out-of-stock items promptly.</li>
+            <li>
+              <b>Pricing:</b> Vendors are responsible for setting and updating their own product prices. The platform will not be liable for pricing errors made by the vendor.
+            </li>
+            <li>
+              <b>Prohibited items:</b> Vendors must not upload fake, counterfeit, expired, or prohibited products. Violation will lead to immediate suspension and possible legal action. The Platform reserves the right to review, disapprove or remove any product that violates marketplace policy.
+            </li>
+          </ol>
+          <label class="chk vdecl-chk"><input type="checkbox" name="decl" required> I, the undersigned, agree that I will be fully responsible for uploading and managing my own products under the correct ValueVille categories. I confirm that all information provided is true and I accept the Terms &amp; Conditions of ValueVille Mall.</label><label>Vendor name, typed as your signature*<input name="signed" required></label><button class="btn">Submit application</button>
+          <p id="vm" class="note"></p>
+        </form>
+      </section>
+    </main>
+    <footer class="ft">
+      <div class="w ft-in">
+        <div>
+          <a class="ft-brand" href="/"><img src="/img/logo-mark.svg" alt="" width="40" height="40">Value<em>Ville</em> MALL</a>
+          <p>Cart it, Love it! Genuine products for homes and businesses in Uyo, delivered across Akwa Ibom State.</p>
+          <a class="ft-get" href="#" onclick="if(window.vvInstall)vvInstall();return false">Get the app</a>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="/electronics">Electronics</a><a href="/cookware-kitchen-appliances">Cookware &amp; Kitchen Appliances</a><a href="/home-appliances">Home Appliances</a><a href="/phones-tablets-accessories">Phones, Tablets &amp; Accessories</a><a href="/computing">Computing</a><a href="/furniture">Furniture</a><a href="/fashion">Fashion</a><a href="/baby-products">Baby Products</a>
+        </div>
+        <div>
+          <h4>More to shop</h4>
+          <a href="/gaming">Gaming</a><a href="/sport-outdoors">Sport &amp; Outdoors</a><a href="/books-stationery">Books &amp; Stationery</a><a href="/smart-gadget">Smart Gadget</a><a href="/automobile">Automobile</a><a href="/health-beauty">Health &amp; Beauty</a><a href="/groceries-supermarket">Groceries &amp; Supermarket</a><a href="/more-items">More Items</a>
+        </div>
+        <div>
+          <h4>Customer Service</h4>
+          <a href="/track">Track Order</a><a href="/installment-plan">Instalment Plan</a><a href="/contact">Contact us</a><a href="mailto:valuevillemall@gmail.com">valuevillemall@gmail.com</a>
+        </div>
+        <div>
+          <h4>ValueVille</h4>
+          <a href="/about">About us</a><a href="/terms">Terms &amp; Conditions</a><a href="/sell">Sell with us</a><a href="/wishlist">Wishlist</a>
+        </div>
+      </div>
+      <div class="w ft-b">
+        <span>© 2026 ValueVille MALL.</span><span><a href="/terms">Terms &amp; Conditions</a></span>
+      </div>
+      <div class="ft-word" aria-hidden="true">ValueVille</div>
+    </footer>
+    <aside id="drawer" class="drawer" aria-hidden="true">
+      <div class="dr-h"><b>Shopping Cart</b><button onclick="vvCart(false)" aria-label="Close">×</button></div>
+      <div id="items"></div>
+      <div id="co">
+        <div class="dsub">
+          <label class="dall"><button type="button" id="dall" class="dck" onclick="vvSelAll()" aria-label="Select all"></button> ALL</label>
+          <div class="dtot"><small>Subtotal</small><b id="dsub">₦ 0</b></div>
+        </div>
+        <a class="btn ghost" href="/cart">Back to Cart</a><button type="button" class="btn dkb" onclick="vvCheckout()">Checkout</button>
+      </div>
+    </aside>
+    <div id="toast" class="toast"></div>
+    <script src="/js/pages/supplier-signup.js"></script>
+    <script src="/js/topspot.js" defer></script>
+    <script src="/js/store.js" defer></script>
+    <script src="/js/subcats.js?v=s2" defer></script>
+    <script src="/js/taste.js?v=t4" defer></script>
+  </body>
+</html>
