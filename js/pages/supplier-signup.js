@@ -51,7 +51,7 @@ const VV_PRODUCTS = {
 // ===== ValueVille MALL settings =====
 const VV_DEMO = true; // true = sample prices + simulated Paystack. Set false when live.
 const PAYSTACK_KEY = ''; // paste your Paystack PUBLIC key (pk_live_...) here
-const SUPA_DIRECT = 'https://asgboqvwrbeaeylexryt.supabase.co', SUPA_URL = location.origin + '/supa', SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzZ2JvcXZ3cmJlYWV5bGV4cnl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNDA3ODMsImV4cCI6MjEwNzgxNjc4M30.q4q--vjLHw4_8ykhpGrdJ6xLevT3Hg5VYxtOTTDMKd8'; // Supabase project URL + anon key
+const SUPA_DIRECT = 'https://asgboqvwrbeaeylexryt.supabase.co', SUPA_URL = 'https://asgboqvwrbeaeylexryt.supabase.co', SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFzZ2JvcXZ3cmJlYWV5bGV4cnl0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNDA3ODMsImV4cCI6MjEwNzgxNjc4M30.q4q--vjLHw4_8ykhpGrdJ6xLevT3Hg5VYxtOTTDMKd8'; // Supabase project URL + anon key
 const RATE = { 3: .06, 6: .12, 12: .24, 18: .34, 24: .45 }; // PLACEHOLDER instalment markups per tenure. Replace with your real rates.
 const MIN_INST = 10000, MIN_INST_CART = 15000, MAX_INST_ITEMS = 5, LATE_FEE = 1000;
 // =====================================
