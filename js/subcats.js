@@ -63,6 +63,19 @@
         ch = true
       }
     });
+    /* Main categories added in Admin > Manage main categories (m.__extra) and the ones hidden from the menus (m.__hidden). */
+    (Array.isArray(m.__extra) ? m.__extra : []).forEach(function (n) {
+      if (typeof n !== 'string' || !n) return;
+      var f = null, subs = Array.isArray(m[n]) ? m[n].slice() : [];
+      for (var i = 0; i < T.length; i++) if (T[i].name === n) f = T[i];
+      if (!f) { T.push({ name: n, subs: subs, custom: true }); ch = true }
+      else if (f.custom && JSON.stringify(f.subs) !== JSON.stringify(subs)) { f.subs = subs; ch = true }
+    });
+    var hid = Array.isArray(m.__hidden) ? m.__hidden : [];
+    T.forEach(function (c) {
+      var h = hid.indexOf(c.name) > -1;
+      if (!!c.hidden !== h) { c.hidden = h; ch = true }
+    });
     return ch
   }
   try {
@@ -82,7 +95,11 @@
   var slug = function (n) {
     return n.toLowerCase().replace(/,/g, '').replace(/&/g, '').trim().replace(/\s+/g, '-')
   };
-  var enc = encodeURIComponent, esc = function (t) {
+  var enc = encodeURIComponent;
+  /* Built-in categories have their own page (/electronics). Categories added in Admin open the shop filtered to them. */
+  function curl(c) { return c.custom ? '/shop?cat=' + enc(c.name) : '/' + slug(c.name) }
+  function surl(c, s) { return c.custom ? '/shop?cat=' + enc(c.name) + '&sub=' + enc(s) : '/' + slug(c.name) + '?sub=' + enc(s) }
+  var esc = function (t) {
     return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
     })
@@ -121,40 +138,86 @@
   }
 
   /* 1. menu drawer: each category opens to its sub-categories */
+  function wrapLink(a) {
+    var c = node(a.dataset.cc || a.textContent.trim());
+    if (!c || (a.parentNode && a.parentNode.classList.contains('mc'))) return;
+    var w = document.createElement('div');
+    w.className = 'mc';
+    a.parentNode.insertBefore(w, a);
+    w.appendChild(a);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'mt';
+    b.setAttribute('aria-expanded', 'false');
+    b.setAttribute('aria-label', 'Show ' + c.name + ' sub-categories');
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+    var l = document.createElement('div');
+    l.className = 'ms';
+    l.hidden = true;
+    l.dataset.cat = c.name;
+    l.innerHTML = c.subs.map(function (s) {
+      return '<a href="' + surl(c, s) + '">' + esc(s) + '</a>'
+    }).join('');
+    b.onclick = function () {
+      var o = l.hidden;
+      l.hidden = !o;
+      b.setAttribute('aria-expanded', String(o));
+      w.classList.toggle('open', o)
+    };
+    w.appendChild(b);
+    w.parentNode.insertBefore(l, w.nextSibling)
+  }
+
+  /* Adds links for categories created in Admin, and hides the ones switched off there. */
+  function customLinks() {
+    var m = document.getElementById('menu');
+    if (m) {
+      var hs = [].slice.call(m.querySelectorAll(':scope>h5')), before = null, seen = false;
+      hs.forEach(function (h) {
+        if (seen && !before) before = h;
+        if (/categories/i.test(h.textContent)) seen = true
+      });
+      T.forEach(function (c) {
+        if (!c.custom || c.hidden || m.querySelector('a[data-cc="' + c.name.replace(/"/g, '') + '"]')) return;
+        var a = document.createElement('a');
+        a.href = curl(c);
+        a.dataset.cc = c.name;
+        a.textContent = c.name;
+        if (before) m.insertBefore(a, before); else m.appendChild(a);
+        if (m.dataset.subs) wrapLink(a)
+      })
+    }
+    var bar = document.querySelector('nav.cats .w');
+    if (bar) T.forEach(function (c) {
+      if (!c.custom || c.hidden || bar.querySelector('a[data-cc="' + c.name.replace(/"/g, '') + '"]')) return;
+      var a = document.createElement('a');
+      a.href = curl(c);
+      a.dataset.cc = c.name;
+      a.textContent = c.name;
+      bar.appendChild(a)
+    });
+    T.forEach(function (c) {
+      var show = !c.hidden;
+      [].slice.call(document.querySelectorAll('#menu a, nav.cats .w>a')).forEach(function (a) {
+        if ((a.dataset.cc || a.textContent.trim()) !== c.name) return;
+        a.hidden = !show;
+        var w = a.parentNode && a.parentNode.classList.contains('mc') ? a.parentNode : null;
+        if (w) w.hidden = !show
+      });
+      [].slice.call(document.querySelectorAll('#menu .ms[data-cat]')).forEach(function (l) {
+        if (l.dataset.cat === c.name && !show) l.hidden = true
+      })
+    })
+  }
+
+  /* 1. menu drawer: each category opens to its sub-categories */
   function menu() {
     var m = document.getElementById('menu');
     if (!m || m.dataset.subs) return;
     m.dataset.subs = 1;
-    var links = [].slice.call(m.querySelectorAll(':scope>a'));
-    links.forEach(function (a) {
-      var c = node(a.textContent.trim());
-      if (!c) return;
-      var w = document.createElement('div');
-      w.className = 'mc';
-      a.parentNode.insertBefore(w, a);
-      w.appendChild(a);
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'mt';
-      b.setAttribute('aria-expanded', 'false');
-      b.setAttribute('aria-label', 'Show ' + c.name + ' sub-categories');
-      b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-      var l = document.createElement('div');
-      l.className = 'ms';
-      l.hidden = true;
-      l.dataset.cat = c.name;
-      l.innerHTML = c.subs.map(function (s) {
-        return '<a href="/' + slug(c.name) + '?sub=' + enc(s) + '">' + esc(s) + '</a>'
-      }).join('');
-      b.onclick = function () {
-        var o = l.hidden;
-        l.hidden = !o;
-        b.setAttribute('aria-expanded', String(o));
-        w.classList.toggle('open', o)
-      };
-      w.appendChild(b);
-      w.parentNode.insertBefore(l, w.nextSibling)
-    })
+    customLinks();
+    [].slice.call(m.querySelectorAll(':scope>a')).forEach(wrapLink);
+    customLinks()
   }
 
   function menuRefresh() {
@@ -163,7 +226,7 @@
     [].slice.call(m.querySelectorAll('.ms[data-cat]')).forEach(function (l) {
       var c = node(l.dataset.cat);
       if (c) l.innerHTML = c.subs.map(function (s) {
-        return '<a href="/' + slug(c.name) + '?sub=' + enc(s) + '">' + esc(s) + '</a>'
+        return '<a href="' + surl(c, s) + '">' + esc(s) + '</a>'
       }).join('')
     })
   }
@@ -322,6 +385,7 @@
     } catch (e) {}
     freshTree(function () {
       try {
+        customLinks();
         menuRefresh();
         if (window.__vvSubCat) window.__vvSubCat();
         if (window.__vvSubShop) window.__vvSubShop()
