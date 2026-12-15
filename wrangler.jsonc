@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker "agrowflow": serves the static site and runs the AI + WhatsApp-preview code.
+  "name": "agrowflow",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-01-01",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    // Run the Worker for pages and /api/*, but serve css, js and images straight from the CDN.
+    "run_worker_first": ["/*", "!/css/*", "!/js/*", "!/img/*", "!/icons/*", "!/favicon.ico", "!/sw.js", "!/manifest.webmanifest", "!/robots.txt", "!/sitemap.xml", "!/search.json"]
+  },
+  "observability": { "enabled": true }
+}

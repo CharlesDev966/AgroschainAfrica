@@ -1,0 +1,13 @@
+# Files that are not part of the website. They must not be uploaded as public assets.
+.git
+.github
+node_modules
+worker
+functions
+cf
+wrangler.jsonc
+.assetsignore
+.dev.vars
+_routes.json
+*.md
+.wrangler

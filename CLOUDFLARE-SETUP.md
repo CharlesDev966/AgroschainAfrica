@@ -7,14 +7,17 @@ The site is static HTML. These parts run on Cloudflare Pages Functions (the `fun
 | `functions/api/ai-product.js` | Admin > "Quick add with AI". Reads photos and writes the listing, using Groq. |
 | `functions/api/ai-image.js` | Admin > "Clean up photos". Makes white-background studio pictures, using Google Gemini. |
 | `functions/_middleware.js` | Puts each product's name, price, text and photo into the Open Graph tags of `/product?id=...`, so WhatsApp shows a real preview. Also points `og:image`, `og:url` and canonical at the address the page is opened on. |
-| `_routes.json` | Skips css, js and images, so only pages and `/api/*` run the functions. |
+| `_routes.json` | Cloudflare Pages only: skips css, js and images. (On the Worker this is in `wrangler.jsonc`.) |
 
-## 1. Deploy from GitHub
-Cloudflare dashboard > Workers & Pages > your project > Settings. The project must be connected to this GitHub repo.
-Build command: leave empty. Output directory: `/` (the repo root). Pages finds `functions/` by itself.
+## 1. How it is deployed
+The project `agrowflow` is a Cloudflare **Worker with static assets**, not a Pages project.
+`wrangler.jsonc` tells Cloudflare to serve this folder as the website and to run `worker/index.js` for pages and `/api/*`.
+`worker/index.js` reuses the code in `functions/` (so the same code also works on Cloudflare Pages).
+`.assetsignore` keeps the code files (`worker/`, `functions/`, `cf/`) from being published as public files.
+Every push to `main` deploys by itself. No build command is needed. The deploy command should be `npx wrangler deploy` (the default).
 
 ## 2. Add the secrets
-Settings > Variables and Secrets > Add (type **Secret**, for Production and Preview):
+Workers & Pages > agrowflow > Settings > Variables and secrets > Add (type **Secret**):
 
 | Name | Needed for | Where to get it |
 |---|---|---|
@@ -22,7 +25,7 @@ Settings > Variables and Secrets > Add (type **Secret**, for Production and Prev
 | `GEMINI_API_KEY` | Clean up photos | aistudio.google.com > Get API key |
 
 Optional variables: `GROQ_MODEL` (default `meta-llama/llama-4-scout-17b-16e-instruct`, a Groq model that can read photos), `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`), `SUPABASE_URL`, `SUPABASE_ANON_KEY` (default to the values in `js/app.js`).
-After adding a secret, redeploy (Deployments > Retry deployment) so it takes effect.
+This section stays locked ("Variables cannot be added to a Worker that only has static assets") until the first deploy with `wrangler.jsonc` succeeds. Saving a secret redeploys the Worker by itself.
 
 ## 3. Check it works
 - Open `https://YOUR-DOMAIN/api/ai-product` in a browser. You should see `{"error":"Use POST."}`. If you see a web page instead, the functions are not deployed.
