@@ -2,32 +2,24 @@
 // Used by Admin > "Quick add with AI". Reads product photos and a short note, and returns
 // the product name, category, sub-category, description, features, specs and SEO tags.
 //
-// Needs one secret in Cloudflare: ANTHROPIC_API_KEY
-// Optional variable: ANTHROPIC_MODEL (default below)
+// Uses Groq (vision model). Needs one secret in Cloudflare: GROQ_API_KEY
+// Optional variable: GROQ_MODEL (default below; change it if Groq retires the model)
 import { json, getUser, readJson, cleanImages } from '../../cf/shared.js';
 
-const DEFAULT_MODEL = 'claude-haiku-5-5';
+const DEFAULT_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
 
-const TOOL = {
-  name: 'save_product',
-  description: 'Save the product listing.',
-  input_schema: {
-    type: 'object',
-    properties: {
-      name: { type: 'string', description: 'Clear product name with brand and size/model, max 90 characters' },
-      brand: { type: 'string', description: 'Brand name, or empty if unknown' },
-      category: { type: 'string', description: 'Exactly one of the main category names given, or empty if none fits' },
-      sub_category: { type: 'string', description: 'Exactly one of the sub-categories of the chosen category, or empty' },
-      short_description: { type: 'string', description: 'One sentence, max 160 characters' },
-      description: { type: 'string', description: '2 to 4 short sentences in simple English' },
-      features: { type: 'array', items: { type: 'string' }, description: '3 to 6 key features' },
-      specs: { type: 'object', additionalProperties: { type: 'string' }, description: 'Specifications as name: value. Only facts that are visible or stated.' },
-      tags: { type: 'array', items: { type: 'string' }, description: '5 to 10 lowercase search tags' },
-      confidence: { type: 'string', enum: ['high', 'medium', 'low'] }
-    },
-    required: ['name', 'category', 'sub_category', 'short_description', 'description', 'features', 'specs', 'tags', 'confidence']
-  }
-};
+const SHAPE = `{
+  "name": "clear product name with brand and size/model, max 90 characters",
+  "brand": "brand name, or empty string if unknown",
+  "category": "exactly one main category name from the list, or empty string",
+  "sub_category": "exactly one sub-category of that category, or empty string",
+  "short_description": "one sentence, max 160 characters",
+  "description": "2 to 4 short sentences in simple English",
+  "features": ["3 to 6 key features"],
+  "specs": {"Spec name": "value, only facts that are visible or stated"},
+  "tags": ["5 to 10 lowercase search tags"],
+  "confidence": "high, medium or low"
+}`;
 
 const str = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
 const arr = (v, n, m) => (Array.isArray(v) ? v : []).map(x => str(x, m)).filter(Boolean).slice(0, n);
@@ -36,7 +28,8 @@ export async function onRequestPost({ request, env }) {
   try {
     const user = await getUser(request, env);
     if (!user) return json({ error: 'Please sign in again, then try once more.' }, 401);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'The AI is not set up yet. Add the ANTHROPIC_API_KEY secret in Cloudflare.' }, 503);
+    const key = env.GROQ_API_KEY || env.GROQ_KEY;
+    if (!key) return json({ error: 'The AI is not set up yet. Add the GROQ_API_KEY secret in Cloudflare.' }, 503);
 
     const body = await readJson(request);
     const images = cleanImages(body.images, 3);
@@ -52,7 +45,7 @@ export async function onRequestPost({ request, env }) {
     const list = cats.map(c => '- ' + c.name + (c.subs.length ? ': ' + c.subs.join(' | ') : '')).join('\n');
     const prompt =
       'You write product listings for ValueVille Mall, an online shop in Uyo, Nigeria.\n' +
-      'Look at the photos and the seller note, then call save_product.\n' +
+      'Look at the photos and the seller note, then reply with ONE JSON object and nothing else, in exactly this shape:\n' + SHAPE + '\n' +
       'Rules:\n' +
       '- Use simple English. Never invent specifications, sizes or brands you cannot see or read.\n' +
       '- If a fact is unknown, leave it out. Set confidence to low if you are unsure what the product is.\n' +
@@ -60,32 +53,31 @@ export async function onRequestPost({ request, env }) {
       '- The price is ' + (price ? price + ' naira' : 'not given') + '. Do not mention the price in the text.\n' +
       (text ? '\nSeller note:\n' + text : '');
 
-    const content = images.map(i => ({ type: 'image', source: { type: 'base64', media_type: i.media_type, data: i.data } }));
-    content.push({ type: 'text', text: prompt });
+    const content = [{ type: 'text', text: prompt }];
+    images.forEach(i => content.push({ type: 'image_url', image_url: { url: 'data:' + i.media_type + ';base64,' + i.data } }));
 
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': env.ANTHROPIC_API_KEY,
-        'anthropic-version': '2023-06-01'
-      },
+      headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + key },
       body: JSON.stringify({
-        model: env.ANTHROPIC_MODEL || DEFAULT_MODEL,
+        model: env.GROQ_MODEL || DEFAULT_MODEL,
+        temperature: 0.2,
         max_tokens: 1500,
-        tools: [TOOL],
-        tool_choice: { type: 'tool', name: 'save_product' },
+        response_format: { type: 'json_object' },
         messages: [{ role: 'user', content }]
       })
     });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       const msg = (j.error && j.error.message) || 'The AI service refused the request.';
-      return json({ error: 'AI error: ' + msg.slice(0, 160) }, 502);
+      return json({ error: 'AI error: ' + String(msg).slice(0, 160) }, 502);
     }
-    const use = (j.content || []).find(b => b.type === 'tool_use');
-    const d = use && use.input;
-    if (!d) return json({ error: 'The AI did not return a listing. Please try again.' }, 502);
+    let d = null;
+    try {
+      const raw = String(((j.choices || [])[0] || {}).message?.content || '').replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
+      d = JSON.parse(raw);
+    } catch (e) {}
+    if (!d || typeof d !== 'object') return json({ error: 'The AI did not return a listing. Please try again.' }, 502);
 
     // Keep only values that really exist in the shop's category list.
     const cat = cats.find(c => c.name.toLowerCase() === str(d.category, 80).toLowerCase());

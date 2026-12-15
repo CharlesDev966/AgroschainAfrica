@@ -18,7 +18,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const user = await getUser(request, env);
     if (!user) return json({ error: 'Please sign in again, then try once more.' }, 401);
-    if (!env.GEMINI_API_KEY) return json({ error: 'Photo clean-up is not set up yet. Add the GEMINI_API_KEY secret in Cloudflare.' }, 503);
+    if (!(env.GEMINI_API_KEY || env.GOOGLE_API_KEY)) return json({ error: 'Photo clean-up is not set up yet. Add the GEMINI_API_KEY secret in Cloudflare.' }, 503);
 
     const body = await readJson(request);
     const images = cleanImages(body.images, 2);
@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
       'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent',
       {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': (env.GEMINI_API_KEY || env.GOOGLE_API_KEY) },
         body: JSON.stringify({
           contents: [{ role: 'user', parts }],
           generationConfig: { responseModalities: ['IMAGE'] }

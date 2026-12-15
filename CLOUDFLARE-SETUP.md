@@ -4,8 +4,8 @@ The site is static HTML. These parts run on Cloudflare Pages Functions (the `fun
 
 | Path | What it does |
 |---|---|
-| `functions/api/ai-product.js` | Admin > "Quick add with AI". Reads photos and writes the listing. |
-| `functions/api/ai-image.js` | Admin > "Clean up photos". Makes white-background studio pictures. |
+| `functions/api/ai-product.js` | Admin > "Quick add with AI". Reads photos and writes the listing, using Groq. |
+| `functions/api/ai-image.js` | Admin > "Clean up photos". Makes white-background studio pictures, using Google Gemini. |
 | `functions/_middleware.js` | Puts each product's name, price, text and photo into the Open Graph tags of `/product?id=...`, so WhatsApp shows a real preview. Also points `og:image`, `og:url` and canonical at the address the page is opened on. |
 | `_routes.json` | Skips css, js and images, so only pages and `/api/*` run the functions. |
 
@@ -18,10 +18,10 @@ Settings > Variables and Secrets > Add (type **Secret**, for Production and Prev
 
 | Name | Needed for | Where to get it |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | Quick add with AI | console.anthropic.com > API keys |
+| `GROQ_API_KEY` | Quick add with AI | console.groq.com > API Keys |
 | `GEMINI_API_KEY` | Clean up photos | aistudio.google.com > Get API key |
 
-Optional variables: `ANTHROPIC_MODEL` (default `claude-haiku-5-5`), `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`), `SUPABASE_URL`, `SUPABASE_ANON_KEY` (default to the values in `js/app.js`).
+Optional variables: `GROQ_MODEL` (default `meta-llama/llama-4-scout-17b-16e-instruct`, a Groq model that can read photos), `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`), `SUPABASE_URL`, `SUPABASE_ANON_KEY` (default to the values in `js/app.js`).
 After adding a secret, redeploy (Deployments > Retry deployment) so it takes effect.
 
 ## 3. Check it works
