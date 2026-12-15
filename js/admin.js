@@ -171,14 +171,35 @@ const ADM_CATS = [{
     const n = parseFloat(s) * mult;
     return isFinite(n) && n > 0 && /^[0-9.]+$/.test(s) ? Math.round(n * 100) / 100 : null
   };
+  // Main categories: the built-in ones in ADM_CATS plus any the owner added (tree.__extra). tree.__hidden = hidden from menus.
+  const admMeta = { hidden: [] };
+  const admApplyTree = tr => {
+    ADM_CATS.forEach(c => { if (Array.isArray(tr[c.name])) c.subs = tr[c.name].slice() });
+    admMeta.hidden = (Array.isArray(tr.__hidden) ? tr.__hidden : []).filter(n => typeof n == 'string' && n);
+    (Array.isArray(tr.__extra) ? tr.__extra : []).forEach(n => {
+      if (typeof n == 'string' && n && !ADM_CATS.some(c => c.name == n)) ADM_CATS.push({ name: n, subs: Array.isArray(tr[n]) ? tr[n].slice() : [], custom: true })
+    })
+  };
+  const admCatMap = (only, names) => {
+    const map = {};
+    ADM_CATS.forEach(c => { map[c.name] = c.name == only ? names : (c.subs || []) });
+    map.__extra = ADM_CATS.filter(c => c.custom).map(c => c.name);
+    map.__hidden = admMeta.hidden.slice();
+    return map
+  };
   try {
     const rt0 = await rest('store_settings?select=value&key=eq.category_tree'), tr = rt0[0] && rt0[0].value;
-    if (tr) ADM_CATS.forEach(c => { if (Array.isArray(tr[c.name])) c.subs = tr[c.name].slice() })
+    if (tr) admApplyTree(tr)
   } catch (e) {}
-  const pf = $('#pf'), subs = () => {
+  const pf = $('#pf'), admFillCats = () => {
+    const cur = pf.category.value;
+    pf.category.innerHTML = cats.filter(c => MG || !admMeta.hidden.includes(c.name)).map(c => `<option value="${esc(c.name)}">${esc(c.name)}${admMeta.hidden.includes(c.name) ? ' (hidden from menus)' : ''}</option>`).join('');
+    if (cats.some(c => c.name == cur)) pf.category.value = cur
+  }, subs = () => {
     const c = cats.find(x => x.name == pf.category.value);
     pf.sub.innerHTML = '<option value="">None</option>' + ((c && c.subs) || []).map(s => `<option>${esc(s)}</option>`).join('')
   };
+  admFillCats();
   pf.category.onchange = subs;
   subs();
   pf.name.oninput = () => {
@@ -294,7 +315,7 @@ const ADM_CATS = [{
       const r = await fetch('/api/ai-product', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sess.at },
-        body: JSON.stringify({ images: imgs, text: txt, price, categories: cats.map(c => ({ name: c.name, subs: c.subs || [] })) })
+        body: JSON.stringify({ images: imgs, text: txt, price, categories: cats.filter(c => !admMeta.hidden.includes(c.name)).map(c => ({ name: c.name, subs: c.subs || [] })) })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || 'The AI is not available right now.');
@@ -409,6 +430,7 @@ const ADM_CATS = [{
   async function loadP() {
     try {
       PL = await rest('products?select=*&order=created_at.desc' + (MG ? '' : '&submitted_by=eq.' + sess.user.id));
+    if (window.__mcRedraw) window.__mcRedraw();
       $('#plist').innerHTML = PL.length ? `<table class="spec sch"><tr><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th></th></tr>${PL.map((d,i)=>`<tr><td>${(d.image_paths||[])[0]?`<img class="th2" src="${pubU('product-images',d.image_paths[0])}" alt="">`:''}<b>${esc(d.name)}</b>${d.is_new?' <span class="chip am">New</span>':''}${d.pinned?' <span class="chip ok">Top</span>':''}<br><small>${esc(d.id)}</small></td><td>${esc(d.category)}</td><td>${naira(d.price)}</td><td>${chipP(d)}${d.review_note?`<br><small>${esc(d.review_note)}</small>`:''}</td><td><button class="btn ghost" onclick="admEdit(${i})">Edit</button>${MG&&d.status=='approved'?` <button class="btn ghost" onclick="admVis(${i})">${d.active?'Hide':'Show'}</button>`:''}${MG?` <button class="btn ghost" onclick="admDelP(${i})">Delete</button>`:''}</td></tr>`).join('')}</table>` : '<p class="note">No products yet.</p>';
       rvDraw();
     } catch (e) {
@@ -417,7 +439,7 @@ const ADM_CATS = [{
   }
   pf.onsubmit = async e => {
     e.preventDefault();
-    const m = t => $('#pm').textContent = t;
+    const m = t => { const el = $('#pm'); el.textContent = t; el.style.color = '' };
     m('Saving…');
     try {
       await ensureSess();
@@ -486,7 +508,17 @@ const ADM_CATS = [{
       clear();
       loadP()
     } catch (x) {
-      m('Could not save: ' + x.message)
+      // Turn raw server answers into a plain message, and show it where the person is looking.
+      let msg = String((x && x.message) || x);
+      try { const j = JSON.parse(msg); msg = j.message || j.error_description || j.msg || j.error || msg } catch (e) {}
+      if (/row-level security|permission denied|not authori[sz]ed|42501/i.test(msg)) msg += ' (You may not have permission. Sign out, sign in again as management, then retry.)';
+      else if (/jwt|expired|invalid.*token/i.test(msg)) msg += ' (Your sign-in expired. Sign in again, then retry.)';
+      else if (/bucket not found/i.test(msg)) msg += ' (The product-images storage bucket is missing in Supabase.)';
+      else if (/network|failed to fetch|load failed/i.test(msg)) msg += ' (Check your internet. If it keeps happening, try another browser or turn off ad blockers.)';
+      m('Could not save: ' + msg);
+      const pm = $('#pm');
+      pm.style.color = '#b42318';
+      try { pm.scrollIntoView({ block: 'center', behavior: 'smooth' }) } catch (e) {}
     }
   };
   if (!MG) {
@@ -1039,6 +1071,102 @@ const ADM_CATS = [{
     $('#aiq').insertAdjacentHTML('afterend', `<details class="af2 scbox" id="scbox"><summary>Manage subcategories</summary><p class="note">Pick a main category, then add, rename, reorder or remove its subcategories. Changes show in the shop menu, the category pages, the shop filter, the AI listing and the product form. Renaming a subcategory also renames it on every product that uses it.</p><label>Main category<select id="scc">${ADM_CATS.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><div id="scl"></div><div class="scadd"><input id="scn" placeholder="New subcategory name" maxlength="60"><button type="button" class="btn ghost" id="sca">Add</button></div><div class="row"><button type="button" class="btn" id="scs">Save subcategories</button><button type="button" class="btn ghost" id="scd">Discard changes</button></div><p id="scm" class="note"></p></details>`);
     $('#scc').onchange = e => { SC = e.target.value; smsg(''); wload() };
     $('#scd').onclick = () => { smsg(''); wload() };
+
+    // ---- Manage main categories (management only): add your own, hide any from the menus, rename or delete your own.
+    $('#scbox').insertAdjacentHTML('beforebegin', `<details class="af2 scbox" id="mcbox"><summary>Manage main categories</summary><p class="note">Add your own main categories. Built-in categories have their own pages, so they can be hidden from the menus but not renamed or deleted. Categories you add can be renamed or deleted. Their products appear in the shop under the category name. Add subcategories for a new category in "Manage subcategories" below.</p><div id="mcl"></div><div class="scadd"><input id="mcn" placeholder="New main category name" maxlength="40"><button type="button" class="btn ghost" id="mca">Add</button></div><p class="note" id="mcm" role="status"></p></details>`);
+    const mcmsg = x => $('#mcm').textContent = x;
+    const catSave = async () => {
+      const map = admCatMap();
+      await upsert('store_settings', [{ key: 'category_tree', value: map }]);
+      try { localStorage.setItem('vvct', JSON.stringify(map)) } catch (x) {}
+    };
+    const mdraw = () => {
+      $('#mcl').innerHTML = ADM_CATS.map((c, i) => {
+        const n = PL.filter(d => d.category == c.name).length, hid = admMeta.hidden.includes(c.name);
+        return `<div class="scr"><input data-mi="${i}" value="${esc(c.name)}" maxlength="40" ${c.custom ? '' : 'disabled'} aria-label="Main category name"><small>${n} item${n == 1 ? '' : 's'} · ${c.custom ? 'yours' : 'built-in'}${hid ? ' · hidden from menus' : ''}</small>${c.custom ? `<button type="button" class="btn s ghost" data-mr="${i}">Rename</button>` : ''}<button type="button" class="btn s ghost" data-mh="${i}">${hid ? 'Show' : 'Hide'}</button>${c.custom ? `<button type="button" class="btn s ghost" data-md="${i}">Delete</button>` : ''}</div>`
+      }).join('')
+    };
+    const catRefresh = pick => {
+      admFillCats();
+      subs();
+      const keep = pick || SC;
+      $('#scc').innerHTML = ADM_CATS.map(c => `<option>${esc(c.name)}</option>`).join('');
+      SC = ADM_CATS.some(c => c.name == keep) ? keep : ADM_CATS[0].name;
+      $('#scc').value = SC;
+      mdraw();
+      wload()
+    };
+    mdraw();
+    window.__mcRedraw = mdraw;
+    $('#mca').onclick = async () => {
+      const nn = $('#mcn').value.trim().replace(/\s+/g, ' ');
+      if (nn.length < 2) return mcmsg('Type the category name (at least 2 letters).');
+      if (nn.slice(0, 2) == '__') return mcmsg('That name cannot be used.');
+      if (ADM_CATS.some(c => c.name.toLowerCase() == nn.toLowerCase())) return mcmsg('That name is already used.');
+      ADM_CATS.push({ name: nn, subs: [], custom: true });
+      try {
+        mcmsg('Saving...');
+        await catSave();
+        $('#mcn').value = '';
+        catRefresh(nn);
+        mcmsg('Added "' + nn + '". It is now in the product form and the shop menus. Add its subcategories below.')
+      } catch (x) {
+        ADM_CATS.pop();
+        mcmsg('Could not save. Check your connection and try again. ' + String(x.message || '').slice(0, 120))
+      }
+    };
+    $('#mcl').onclick = async e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const at = k => b.dataset[k] != null ? ADM_CATS[+b.dataset[k]] : null;
+      try {
+        if (b.dataset.mh != null) {
+          const c = at('mh'), i = admMeta.hidden.indexOf(c.name);
+          if (i > -1) admMeta.hidden.splice(i, 1); else admMeta.hidden.push(c.name);
+          mcmsg('Saving...');
+          await catSave();
+          catRefresh();
+          mcmsg(i > -1 ? c.name + ' is showing in the menus again.' : c.name + ' is hidden from the menus. Its products still show in the shop.')
+        } else if (b.dataset.mr != null) {
+          const c = at('mr'), nn = $('#mcl').querySelector('input[data-mi="' + b.dataset.mr + '"]').value.trim().replace(/\s+/g, ' ');
+          if (nn.length < 2 || nn == c.name) return mcmsg('Type the new name in the box first.');
+          if (nn.slice(0, 2) == '__' || ADM_CATS.some(x => x != c && x.name.toLowerCase() == nn.toLowerCase())) return mcmsg('That name cannot be used.');
+          if (!confirm('Rename "' + c.name + '" to "' + nn + '"? Its products move to the new name.')) return;
+          mcmsg('Renaming...');
+          const old = c.name;
+          if (PL.some(d => d.category == old)) await rest('products?category=eq.' + enc(old), { method: 'PATCH', body: JSON.stringify({ category: nn }) });
+          PL.forEach(d => { if (d.category == old) d.category = nn });
+          c.name = nn;
+          admMeta.hidden = admMeta.hidden.map(h => h == old ? nn : h);
+          await catSave();
+          catRefresh(SC == old ? nn : SC);
+          mcmsg('Renamed to "' + nn + '".')
+        } else if (b.dataset.md != null) {
+          const c = at('md'), n = PL.filter(d => d.category == c.name).length, others = ADM_CATS.filter(x => x != c);
+          let to = null;
+          if (n) {
+            const a = prompt('"' + c.name + '" has ' + n + ' product' + (n > 1 ? 's' : '') + '. Type the name of the category to move them to:\n' + others.map(x => x.name).join(', '));
+            if (a == null) return;
+            to = (others.find(x => x.name.toLowerCase() == a.trim().toLowerCase()) || {}).name;
+            if (!to) return mcmsg('Nothing was deleted. That category name does not exist.')
+          } else if (!confirm('Delete "' + c.name + '"?')) return;
+          mcmsg('Deleting...');
+          if (n) {
+            await rest('products?category=eq.' + enc(c.name), { method: 'PATCH', body: JSON.stringify({ category: to, sub_category: '' }) });
+            PL.forEach(d => { if (d.category == c.name) { d.category = to; d.sub_category = '' } })
+          }
+          const gone = c.name;
+          ADM_CATS.splice(ADM_CATS.indexOf(c), 1);
+          admMeta.hidden = admMeta.hidden.filter(h => h != gone);
+          await catSave();
+          catRefresh();
+          mcmsg('Deleted "' + gone + '".' + (n ? ' Its products moved to "' + to + '".' : ''))
+        }
+      } catch (x) {
+        mcmsg('Could not save. Check your connection and try again. ' + String(x.message || '').slice(0, 120));
+        catRefresh()
+      }
+    };
     const add = () => {
       const v = $('#scn').value.trim();
       if (!v) return;
@@ -1081,8 +1209,7 @@ const ADM_CATS = [{
           if (w.del && cnt(SC, w.orig)) await mvP(w.orig, w.to || '');
           else if (!w.del && w.name.trim() != w.orig) await mvP(w.orig, w.name.trim())
         }
-        const map = {};
-        ADM_CATS.forEach(c => { map[c.name] = c.name == SC ? names : (c.subs || []) });
+        const map = admCatMap(SC, names);
         await upsert('store_settings', [{ key: 'category_tree', value: map }]);
         ADM_CATS.find(c => c.name == SC).subs = names;
         try { localStorage.setItem('vvct', JSON.stringify(map)) } catch (x) {}

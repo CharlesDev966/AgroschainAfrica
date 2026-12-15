@@ -66,6 +66,19 @@
         ch = true
       }
     });
+    /* Main categories added in Admin > Manage main categories (m.__extra) and the ones hidden from the menus (m.__hidden). */
+    (Array.isArray(m.__extra) ? m.__extra : []).forEach(function (n) {
+      if (typeof n !== 'string' || !n) return;
+      var f = null, subs = Array.isArray(m[n]) ? m[n].slice() : [];
+      for (var i = 0; i < T.length; i++) if (T[i].name === n) f = T[i];
+      if (!f) { T.push({ name: n, subs: subs, custom: true }); ch = true }
+      else if (f.custom && JSON.stringify(f.subs) !== JSON.stringify(subs)) { f.subs = subs; ch = true }
+    });
+    var hid = Array.isArray(m.__hidden) ? m.__hidden : [];
+    T.forEach(function (c) {
+      var h = hid.indexOf(c.name) > -1;
+      if (!!c.hidden !== h) { c.hidden = h; ch = true }
+    });
     return ch
   }
   try {
