@@ -11,3 +11,4 @@ wrangler.jsonc
 _routes.json
 *.md
 .wrangler
+supabase

@@ -58,6 +58,7 @@ export async function onRequest(context) {
     const seen = {};
 
     let rw = new HTMLRewriter()
+      .on('title', { element(el) { if (prod) el.setInnerContent(prod.title); } })
       .on('meta', {
         element(el) {
           const k = el.getAttribute('property') || el.getAttribute('name');

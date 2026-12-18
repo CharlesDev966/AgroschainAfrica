@@ -74,7 +74,18 @@ const ADM_CATS = [{
   }
   const MG = isMgt && !SP;
   const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), pubU = (b, p) => SUPA_DIRECT + '/storage/v1/object/public/' + b + '/' + p, safe = n => Date.now() + '-' + n.replace(/[^a-zA-Z0-9._-]/g, '_');
-  const up = (bucket, path, file, prog) => new Promise((res, rej) => {
+  /* Upload to Supabase Storage. Errors are turned into plain sentences (the HTTP status stays in the text so the callers' checks still work),
+     a stalled upload times out instead of hanging, and one dropped connection is retried once. */
+  const upMsg = (bucket, st, txt) => {
+    let m = '';
+    try { const j = JSON.parse(txt); m = j.message || j.error || j.msg || '' } catch (e) { m = String(txt || '').slice(0, 120) }
+    if (st == 404 || /bucket not found/i.test(txt)) return 'The storage bucket "' + bucket + '" does not exist yet. Run supabase/storage-setup.sql in Supabase (HTTP ' + st + ').';
+    if (st == 413 || /too large|exceeded/i.test(txt)) return 'That file is too large for storage. Use a smaller file (HTTP ' + st + ').';
+    if (st == 415 || /invalid_mime_type|unsupported media/i.test(txt)) return 'Storage does not accept this file type. Use JPG, PNG or WebP, or MP4 for video (HTTP ' + st + ').';
+    if (st == 401 || st == 403 || /jwt|expired|row-level security|unauthori[sz]ed/i.test(txt)) return 'Your login expired or you are not allowed to upload here. Log in again and retry (HTTP ' + st + ').';
+    return 'Upload failed (HTTP ' + st + '): ' + (m || 'unknown error')
+  };
+  const up1 = (bucket, path, file, prog) => new Promise((res, rej) => {
     const x = new XMLHttpRequest();
     x.open('POST', SUPA_URL + '/storage/v1/object/' + bucket + '/' + path);
     x.setRequestHeader('apikey', SUPA_KEY);
@@ -82,12 +93,17 @@ const ADM_CATS = [{
     x.setRequestHeader('x-upsert', 'true');
     const ext = (file.name || path).split('.').pop().toLowerCase(), MT = { mp4: 'video/mp4', m4v: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', '3gp': 'video/3gpp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
     x.setRequestHeader('Content-Type', file.type || MT[ext] || 'application/octet-stream');
+    x.timeout = 5 * 60 * 1000;
     x.upload.onprogress = e => prog && e.lengthComputable && prog(Math.round(e.loaded / e.total * 100));
-    x.onload = () => x.status < 300 ? res(path) : rej(new Error(x.responseText));
-    x.onerror = () => rej(new Error('Network error'));
+    x.onload = () => x.status < 300 ? res(path) : rej(new Error(upMsg(bucket, x.status, x.responseText)));
+    x.onerror = () => { const e = new Error('Network error while uploading. Check your connection.'); e.net = 1; rej(e) };
+    x.ontimeout = () => rej(new Error('The upload took too long and was stopped. Check your connection or use a smaller file.'));
     x.send(file)
   });
-  const shrink = (f, mx) => new Promise(res => {
+  const up = async (bucket, path, file, prog) => {
+    try { return await up1(bucket, path, file, prog) } catch (e) { if (e.net) return up1(bucket, path, file, prog); throw e }
+  };
+  const shrink = (f, mx) => new Promise((res, rej) => {
     if (!f.type.startsWith('image/')) return res(f);
     const i = new Image(), u = URL.createObjectURL(f);
     i.onload = () => {
@@ -101,9 +117,9 @@ const ADM_CATS = [{
       c.toBlob(b => {
         URL.revokeObjectURL(u);
         res(b ? new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f)
-      }, 'image/jpeg', .86)
+      }, 'image/jpeg', .82)
     };
-    i.onerror = () => res(f);
+    i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Could not read the photo "' + f.name + '". Use a JPG, PNG or WebP photo. On iPhone: Settings > Camera > Formats > Most Compatible.')) };
     i.src = u
   });
   const rpc = async (n, b) => {
@@ -248,6 +264,7 @@ const ADM_CATS = [{
       body: JSON.stringify({ images: imgs, view })
     });
     const j = await r.json().catch(() => ({}));
+    if (r.status == 404 || r.status == 405 || (r.ok && !j.image && !j.error)) throw new Error('The AI service is not deployed on this site yet (/api/ai-image was not found).');
     if (!r.ok) throw new Error(j.error || 'The photo AI is not available right now.');
     return j.image
   };
@@ -318,6 +335,7 @@ const ADM_CATS = [{
         body: JSON.stringify({ images: imgs, text: txt, price, categories: cats.filter(c => !admMeta.hidden.includes(c.name)).map(c => ({ name: c.name, subs: c.subs || [] })) })
       });
       const j = await r.json().catch(() => ({}));
+      if (r.status == 404 || r.status == 405 || (r.ok && !j.product && !j.error)) throw new Error('The AI service is not deployed on this site yet (/api/ai-product was not found).');
       if (!r.ok) throw new Error(j.error || 'The AI is not available right now.');
       const d = j.product;
       clear();
@@ -1068,7 +1086,7 @@ const ADM_CATS = [{
         return `<div class="scr"><div class="mv"><button type="button" data-up="${i}" aria-label="Move up" ${i?'':'disabled'}>↑</button><button type="button" data-dn="${i}" aria-label="Move down" ${i<W.length-1?'':'disabled'}>↓</button></div><input data-i="${i}" value="${esc(w.name)}" maxlength="60" aria-label="Subcategory name"><small>${n} item${n==1?'':'s'}</small><button type="button" class="btn s ghost" data-rm="${i}" aria-label="Remove ${esc(w.name)}">✕</button></div>`
       }).join('') || '<p class="note">No subcategories yet. Add the first one below.</p>'
     };
-    $('#aiq').insertAdjacentHTML('afterend', `<details class="af2 scbox" id="scbox"><summary>Manage subcategories</summary><p class="note">Pick a main category, then add, rename, reorder or remove its subcategories. Changes show in the shop menu, the category pages, the shop filter, the AI listing and the product form. Renaming a subcategory also renames it on every product that uses it.</p><label>Main category<select id="scc">${ADM_CATS.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><div id="scl"></div><div class="scadd"><input id="scn" placeholder="New subcategory name" maxlength="60"><button type="button" class="btn ghost" id="sca">Add</button></div><div class="row"><button type="button" class="btn" id="scs">Save subcategories</button><button type="button" class="btn ghost" id="scd">Discard changes</button></div><p id="scm" class="note"></p></details>`);
+    $('#ts').insertAdjacentHTML('beforeend', `<details class="af2 scbox" id="scbox"><summary>Manage subcategories</summary><p class="note">Pick a main category, then add, rename, reorder or remove its subcategories. Changes show in the shop menu, the category pages, the shop filter, the AI listing and the product form. Renaming a subcategory also renames it on every product that uses it.</p><label>Main category<select id="scc">${ADM_CATS.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><div id="scl"></div><div class="scadd"><input id="scn" placeholder="New subcategory name" maxlength="60"><button type="button" class="btn ghost" id="sca">Add</button></div><div class="row"><button type="button" class="btn" id="scs">Save subcategories</button><button type="button" class="btn ghost" id="scd">Discard changes</button></div><p id="scm" class="note"></p></details>`);
     $('#scc').onchange = e => { SC = e.target.value; smsg(''); wload() };
     $('#scd').onclick = () => { smsg(''); wload() };
 

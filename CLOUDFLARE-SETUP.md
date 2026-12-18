@@ -35,3 +35,10 @@ This section stays locked ("Variables cannot be added to a Worker that only has 
 
 ## Categories
 Admin > Manage main categories lets management add main categories, hide any from the menus, and rename or delete the ones they added. Built-in categories have their own pages (`/electronics` and so on), so they can be hidden but not renamed. Sub-categories are edited in Manage subcategories as before. Everything is saved in the `store_settings` table, row `category_tree` (extra keys `__extra` and `__hidden`).
+
+## Keeping variables in sync (the "Update your Wrangler configuration" message)
+Cloudflare shows that message when a variable was added in the dashboard but is not in `wrangler.jsonc`. `wrangler.jsonc` has `"keep_vars": true`, so variables and secrets added in the dashboard are kept on every deploy.
+Add the two API keys as type **Secret** (not Text) and never commit them. Only non-secret settings may go in `wrangler.jsonc` under `vars`.
+
+## Supabase storage and uploads
+Run `supabase/storage-setup.sql` once in Supabase > SQL Editor (safe to repeat). It creates the `product-images`, `site-media` and `vendor-docs` buckets if missing, allows video in `site-media`, and adds the upload permissions the admin console needs (uploads use `x-upsert`, which needs INSERT, UPDATE and SELECT). Supabase also has a project-wide upload limit (Project Settings > Storage), 50 MB on the free plan.
