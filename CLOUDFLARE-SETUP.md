@@ -42,3 +42,6 @@ Add the two API keys as type **Secret** (not Text) and never commit them. Only n
 
 ## Supabase storage and uploads
 Run `supabase/storage-setup.sql` once in Supabase > SQL Editor (safe to repeat). It creates the `product-images`, `site-media` and `vendor-docs` buckets if missing, allows video in `site-media`, and adds the upload permissions the admin console needs (uploads use `x-upsert`, which needs INSERT, UPDATE and SELECT). Supabase also has a project-wide upload limit (Project Settings > Storage), 50 MB on the free plan.
+
+## If Quick add with AI says the Groq model "does not exist"
+Groq retires models now and then. The endpoint now looks for a replacement by itself: it asks Groq which models your key can use, tries the ones that look able to read photos, and remembers the one that works. If none can, the error lists the models your key can use. Pick one that accepts image input (see console.groq.com/docs/models) and add it in Cloudflare as the variable `GROQ_MODEL` (type Text).
