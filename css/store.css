@@ -1018,3 +1018,16 @@ a.feat.hs img {
 .mq .annc b {
   color: var(--hi);
 }
+
+/* Size and color options (product page, cart, checkout) */
+.vopt { margin: 16px 0 6px; }
+.vopt .vg { margin: 0 0 14px; }
+.vopt .vl { display: block; margin-bottom: 8px; font-weight: 700; }
+.vopt .vl em { font-style: normal; font-weight: 500; color: #5a6b61; }
+.vopt .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.vopt button.ch { min-width: 48px; padding: 9px 15px; border: 1.5px solid #cfe0d5; border-radius: 12px; background: #fff; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.vopt button.ch:hover { border-color: #15803d; }
+.vopt button.ch.on { border-color: #15803d; background: #e3f4ea; box-shadow: 0 0 0 2px rgba(21, 128, 61, .25); }
+.vopt button.ch .sw { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid rgba(0, 0, 0, .2); border-radius: 50%; vertical-align: -2px; }
+.vopt.need { outline: 2px solid #b42318; outline-offset: 6px; border-radius: 12px; }
+small.vo { display: block; color: #5a6b61; font-weight: 600; }
