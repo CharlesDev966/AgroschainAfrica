@@ -6,7 +6,7 @@
 // Optional variable: GROQ_MODEL (default below; change it if Groq retires the model)
 import { json, getUser, readJson, cleanImages } from '../../cf/shared.js';
 
-const DEFAULT_MODEL = 'qwen/qwen3.6-27b';
+const DEFAULT_MODEL = 'qwen/qwen3.8-27b';
 
 const SHAPE = `{
   "name": "clear product name with brand and size/model, max 90 characters",
