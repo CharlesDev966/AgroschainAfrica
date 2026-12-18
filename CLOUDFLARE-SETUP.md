@@ -24,7 +24,7 @@ Workers & Pages > agrowflow > Settings > Variables and secrets > Add (type **Sec
 | `GROQ_API_KEY` | Quick add with AI | console.groq.com > API Keys |
 | `GEMINI_API_KEY` | Clean up photos | aistudio.google.com > Get API key |
 
-Optional variables: `GROQ_MODEL` (default `meta-llama/llama-4-scout-17b-16e-instruct`, a Groq model that can read photos), `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`), `SUPABASE_URL`, `SUPABASE_ANON_KEY` (default to the values in `js/app.js`).
+Optional variables: `GROQ_MODEL` (default `openai/gpt-oss-120b`), `GEMINI_IMAGE_MODEL` (default `gemini-2.5-flash-image`), `SUPABASE_URL`, `SUPABASE_ANON_KEY` (default to the values in `js/app.js`).
 This section stays locked ("Variables cannot be added to a Worker that only has static assets") until the first deploy with `wrangler.jsonc` succeeds. Saving a secret redeploys the Worker by itself.
 
 ## 3. Check it works
