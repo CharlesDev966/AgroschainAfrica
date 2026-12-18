@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /supplier
 Disallow: /inventory
-Sitemap: https://valuevillemall.com/sitemap.xml
+Sitemap: https://agrochainafrica.ng/sitemap.xml

@@ -381,3 +381,23 @@ body:has(#adm) main > .blk {
   padding: 0 8px;
   font-size: 15px;
 }
+
+/* Admin tabs: on a PC the row used to run off the right edge with its scrollbar hidden, so tabs such as
+   Inventory and Settings could not be reached with a mouse. Wide screens wrap onto a second line;
+   narrow windows keep the swipe row but show a thin scrollbar when a mouse is used. */
+@media (min-width: 900px) {
+  #adm .tabs3 {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+@media (max-width: 899px) and (hover: hover) {
+  #adm .tabs3 {
+    scrollbar-width: thin;
+  }
+  #adm .tabs3::-webkit-scrollbar {
+    display: block;
+    height: 8px;
+  }
+}
