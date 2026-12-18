@@ -8,6 +8,20 @@ import { json, getUser, readJson, cleanImages } from '../../cf/shared.js';
 
 const DEFAULT_MODEL = 'meta-llama/llama-4-scout-17b-16e-instruct';
 
+// Groq retires models from time to time. If the configured one is gone, ask Groq which models this key can use,
+// try the ones that look able to read photos, and remember the first that works (until this instance restarts).
+let WORKING = '';
+const NOT_CHAT = /whisper|tts|guard|embed|orpheus|safeguard|distil|moderation/i;
+const LOOKS_VISION = /scout|maverick|llama-4|vision|[-_]vl\b|vl[-_]|pixtral|gemma-?3|qwen.*vl/i;
+const modelGone = (status, msg) => (status === 404 || status === 400) && /model|decommission|does not exist|not found|no access|not supported|image/i.test(msg || '');
+async function listModels(key) {
+  try {
+    const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + key } });
+    const j = await r.json().catch(() => ({}));
+    return (Array.isArray(j.data) ? j.data : []).filter(m => m && m.id && m.active !== false && !NOT_CHAT.test(m.id)).map(m => m.id);
+  } catch (e) { return []; }
+}
+
 const SHAPE = `{
   "name": "clear product name with brand and size/model, max 90 characters",
   "brand": "brand name, or empty string if unknown",
@@ -56,18 +70,33 @@ export async function onRequestPost({ request, env }) {
     const content = [{ type: 'text', text: prompt }];
     images.forEach(i => content.push({ type: 'image_url', image_url: { url: 'data:' + i.media_type + ';base64,' + i.data } }));
 
-    const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    const ask = model => fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'content-type': 'application/json', Authorization: 'Bearer ' + key },
       body: JSON.stringify({
-        model: env.GROQ_MODEL || DEFAULT_MODEL,
+        model,
         temperature: 0.2,
         max_tokens: 1500,
         response_format: { type: 'json_object' },
         messages: [{ role: 'user', content }]
       })
     });
-    const j = await r.json().catch(() => ({}));
+    const first = env.GROQ_MODEL || WORKING || DEFAULT_MODEL;
+    let r = await ask(first), j = await r.json().catch(() => ({}));
+    if (!r.ok && modelGone(r.status, j.error && j.error.message)) {
+      const avail = await listModels(key), tried = [first];
+      const cands = avail.filter(m => m !== first && LOOKS_VISION.test(m)).slice(0, 3);
+      for (const m of cands) {
+        tried.push(m);
+        const r2 = await ask(m), j2 = await r2.json().catch(() => ({}));
+        if (r2.ok) { r = r2; j = j2; WORKING = m; break; }
+        if (!modelGone(r2.status, j2.error && j2.error.message)) { r = r2; j = j2; break; }
+      }
+      if (!r.ok && modelGone(r.status, j.error && j.error.message)) {
+        return json({ error: 'AI error: Groq no longer offers a photo-reading model under the name "' + first + '". ' +
+          (avail.length ? 'Models this key can use: ' + avail.slice(0, 14).join(', ') + '. Set GROQ_MODEL in Cloudflare to one that reads images.' : 'Check the GROQ_API_KEY and the model list at console.groq.com.') }, 502);
+      }
+    }
     if (!r.ok) {
       const msg = (j.error && j.error.message) || 'The AI service refused the request.';
       return json({ error: 'AI error: ' + String(msg).slice(0, 160) }, 502);
