@@ -766,3 +766,27 @@
   }, 800);
   setInterval(hero, 6500);
 })();
+
+/* Products with size/color options must be chosen on the product page. The home and wishlist pages run older copies of
+   vvAddId that do not know about options, so guard it here (the main app.js already enforces this itself). */
+(function () {
+  function wrap() {
+    var f = window.vvAddId;
+    if (typeof f !== 'function' || f.__vopt) return;
+    var g = function (id, q) {
+      var p = window.VV_PRODUCTS && VV_PRODUCTS[id], r = (p && p.raw) || {};
+      if (((r.sizes || []).length || (r.colors || []).length) && !document.getElementById('vopt')) {
+        if (typeof toast === 'function') toast('Please choose a size or color on the product page');
+        setTimeout(function () {
+          location.href = typeof purl === 'function' ? purl(id) : '/product?id=' + encodeURIComponent(id)
+        }, 900);
+        return false
+      }
+      return f.apply(this, arguments)
+    };
+    g.__vopt = 1;
+    window.vvAddId = g
+  }
+  wrap();
+  window.addEventListener('load', wrap)
+})();

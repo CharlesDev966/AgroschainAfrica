@@ -178,6 +178,7 @@ const ADM_CATS = [{
   const chipP = d => d.status == 'approved' && !d.active ? '<span class="chip am">Hidden</span>' : `<span class="chip ${ST2[d.status][0]}">${ST2[d.status][1]}</span>`;
   // ===== PRODUCTS (both roles)
   $('#tp').innerHTML = `<form id="pf" class="af2"><h2 id="ph">${MG?'Add a product':'Submit a product for approval'}</h2>${MG?'':'<p class="note">Management reviews every product before it appears on the site. You will see its status below.</p>'}<div class="g2"><label>Name*<input name="name" required></label><label>Product ID (used in the web address)*<input name="id" required pattern="[a-z0-9\\-]+"></label></div><div class="g2"><label>Brand<input name="brand"></label><label>Price (₦)*<input name="price" type="text" inputmode="decimal" placeholder="e.g. 30,000" autocomplete="off" required></label></div><div class="g2"><label>Category*<select name="category" required>${cats.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></label><label>Sub-category<select name="sub"></select></label></div>${MG?'<div class="g2"><label>Stock<input name="stock" type="number" min="0" value="1"></label><label class="chk"><input type="checkbox" name="active" checked> Visible in the shop</label></div><div class="g2"><label class="chk"><input type="checkbox" name="is_new"> New arrival (orange badge; products also show as new for their first 4 months)</label><label class="chk"><input type="checkbox" name="pinned"> Show at the top of the homepage</label></div><label>Top-of-homepage order (1 shows first)<input name="pin_sort" type="number" min="1" value="1"></label><div class="insf"><label class="chk"><input type="checkbox" name="requires_install"> This item needs installation (solar panels, inverters, and similar)</label><div class="g2"><label>Installation price the customer sees (₦)<input name="install_fee" type="text" inputmode="decimal" placeholder="e.g. 45,000"></label><label>Installer share (₦, paid out to the installer)<input name="installer_payout" type="text" inputmode="decimal" placeholder="e.g. 30,000"></label></div><p class="note">Installation is not part of the product price. Customers see it separately and choose to add it. The difference between the two amounts is ValueVille income.</p></div>':''}
+${MG?`<div class="vfields"><label>Sizes (optional)<input name="sizes" placeholder="S, M, L, XL   or   40, 41, 42"></label><label>Colors (optional)<input name="colors" placeholder="Black, White, Red"></label><p class="note">Customers must pick one of each before they can add this product to the cart. Separate with commas. Leave empty if the product has no options.</p></div>`:''}
 <details class="aidet"><summary>Description, features, specifications and SEO tags (written by AI. Open to review or edit)</summary><label>Short description<textarea name="short" rows="2"></textarea></label><label>Full description<textarea name="desc" rows="4"></textarea></label><label>Key features (one per line)<textarea name="feats" rows="4"></textarea></label><label>Specifications (one per line, like  Power: 60W)<textarea name="specs" rows="4"></textarea></label><label>SEO tags (separate with commas)<input name="tags"></label></details>
 <label>Photos: show the product clearly so customers know what they are buying. Add front, back, side and in use (at least ${MG?1:4}, jpg, png or webp). The first photo is the main image. Large photos are resized automatically.<input type="file" name="imgs" accept="image/*" multiple></label><div id="cur" class="curimgs"></div><div id="pp" class="bar" hidden><i></i></div><div class="row"><button class="btn">${MG?'Save product (goes live)':'Submit for approval'}</button><button type="button" class="btn ghost" id="pcl">Clear form</button></div><p id="pm" class="note"></p></form><h2>${MG?'All products':'Your products'}</h2><div id="plist"></div>`;
   /* Prices are the one thing typed by hand. Accepts 30000, 30,000, ₦30,000.00, N30000, 30k, 1.5m */
@@ -401,6 +402,7 @@ const ADM_CATS = [{
     pf.feats.value = (d.features || []).join('\n');
     pf.specs.value = Object.entries(d.specs || {}).map(([k, v]) => k + ': ' + v).join('\n');
     pf.tags.value = (d.tags || []).join(', ');
+    if (pf.sizes) { pf.sizes.value = (d.sizes || []).join(', '); pf.colors.value = (d.colors || []).join(', ') }
     keep = [...(d.image_paths || [])];
     curDraw();
     $('#ph').textContent = 'Editing: ' + d.name + (MG ? '' : ' (saving sends it back for approval)');
@@ -494,6 +496,16 @@ const ADM_CATS = [{
         p.stock = +pf.stock.value || 0;
         p.active = pf.active.checked;
         await rpc('admin_upsert_product', { p });
+        const lst = v => [...new Set(String(v || '').split(',').map(x => x.trim()).filter(Boolean))].slice(0, 30), sz = lst(pf.sizes && pf.sizes.value), co = lst(pf.colors && pf.colors.value), old = PL.find(x => x.id === id) || {};
+        if (sz.length || co.length || (old.sizes || []).length || (old.colors || []).length) try {
+          await rest('products?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: JSON.stringify({ sizes: sz, colors: co }) })
+        } catch (ve) {
+          m('Product saved, but sizes and colors were not saved: ' + (/sizes|colors|column/i.test(String(ve.message)) ? 'run supabase/product-variants.sql in Supabase first.' : ve.message));
+          $('#pp').hidden = true;
+          clear();
+          loadP();
+          return
+        }
         await rest('products?id=eq.' + encodeURIComponent(id), {
           method: 'PATCH',
           body: JSON.stringify({

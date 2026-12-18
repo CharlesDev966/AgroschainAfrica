@@ -242,7 +242,57 @@ function spNudge() {
   })
 }
 // ---- cart
-const cqty = () => cart.filter(c => !c.ask).reduce((s, c) => s + c.qty, 0), lines = () => cart.filter(c => !c.ask && !c.off && P(c.id)).map(c => ({ ...c, p: P(c.id) }));
+const cqty = () => cart.filter(c => !c.ask).reduce((s, c) => s + c.qty, 0), lines = () => cart.map((c, i) => ({ ...c, i })).filter(c => !c.ask && !c.off && P(c.id)).map(c => ({ ...c, p: P(c.id) }));
+
+// ---- size and colour options (products.sizes / products.colors)
+let pv = { size: '', color: '' };
+const optsOf = p => {
+  const r = (p && p.raw) || {}, f = a => Array.isArray(a) ? a.map(x => String(x).trim()).filter(Boolean) : [];
+  return { sizes: f(r.sizes), colors: f(r.colors) }
+}, optTxt = c => [c && c.size ? 'Size: ' + c.size : '', c && c.color ? 'Color: ' + c.color : ''].filter(Boolean).join(' · '),
+  vvSame = (x, id, s) => x.id === id && (x.size || '') === s.size && (x.color || '') === s.color,
+  vvMerge = a => {
+    const m = {};
+    a.forEach(i => { m[i.id] = (m[i.id] || 0) + i.qty });
+    return Object.keys(m).map(id => ({ id, qty: m[id] }))
+  };
+
+function vvOptHtml(d, id) {
+  const f = a => Array.isArray(a) ? a.map(x => String(x).trim()).filter(Boolean) : [], S = f(d && d.sizes), C = f(d && d.colors);
+  pv = { size: S.length == 1 ? S[0] : '', color: C.length == 1 ? C[0] : '' };
+  if (!S.length && !C.length) return '';
+  const grp = (k, label, arr) => arr.length ? `<div class="vg"><span class="vl">${label}: <em data-sel="${k}">${esc(pv[k])}</em></span><div class="chips">${arr.map(v => `<button type="button" class="ch${pv[k] === v ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}" onclick="vvPick('${k}',this)">${k == 'color' && window.CSS && CSS.supports('color', v) ? `<i class="sw" style="background:${esc(v)}"></i>` : ''}${esc(v)}</button>`).join('')}</div></div>` : '';
+  return `<div class="vopt" id="vopt" data-id="${esc(id)}">${grp('size', 'Size', S)}${grp('color', 'Color', C)}</div>`
+}
+
+function vvPick(k, b) {
+  pv[k] = b.dataset.v;
+  $$('#vopt [data-k="' + k + '"]').forEach(x => x.classList.toggle('on', x === b));
+  const l = $('#vopt [data-sel="' + k + '"]');
+  if (l) l.textContent = pv[k];
+  $('#vopt').classList.remove('need')
+}
+
+/* Returns the shopper's size/colour choice for a product, or null (and tells them) when a required choice is missing.
+   Products without options pass straight through. Off the product page we send the shopper there to choose. */
+function vvChoose(id) {
+  const o = optsOf(P(id)), none = { size: '', color: '', line: {} };
+  if (!o.sizes.length && !o.colors.length) return none;
+  const box = document.getElementById('vopt');
+  if (!box || box.dataset.id !== id) {
+    toast('Please choose ' + (o.sizes.length && o.colors.length ? 'a size and color' : o.sizes.length ? 'a size' : 'a color') + ' on the product page');
+    setTimeout(() => { location.href = purl(id) }, 900);
+    return null
+  }
+  const miss = o.sizes.length && !pv.size ? 'size' : o.colors.length && !pv.color ? 'color' : '';
+  if (miss) {
+    toast('Please choose a ' + miss);
+    box.classList.add('need');
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return null
+  }
+  return { size: pv.size, color: pv.color, line: { ...(pv.size ? { size: pv.size } : {}), ...(pv.color ? { color: pv.color } : {}) } }
+}
 
 function save() {
   lsSet('vvc', cart);
@@ -256,7 +306,7 @@ function draw() {
   const sel = cart.filter(c => !c.off && !c.ask), tot = sel.reduce((s, c) => s + (P(c.id) ? P(c.id).price * c.qty : 0), 0);
   $('#items').innerHTML = cart.length ? cart.map((c, i) => {
     const p = c.ask ? null : P(c.id);
-    return `<div class="dit"><button type="button" class="dck${c.off?'':' on'}" onclick="vvSel(${i})" aria-label="Select item"></button>${p?`<a class="dimg" href="${purl(c.id)}"><img src="${p.img}" alt=""></a>`:'<span class="dimg"></span>'}<div class="dinf"><a class="dnm" href="${p?purl(c.id):'#'}">${esc(p?p.name:c.name)}</a><small>${p?esc(p.brand||p.cat||''):'Price request'}</small>${p?`<b class="dpr">${naira(p.price)}</b><div class="dq"><button type="button" onclick="vvSetQty(${i},-1)" aria-label="Less">‹</button><b>${c.qty}</b><button type="button" onclick="vvSetQty(${i},1)" aria-label="More">›</button></div>`:''}</div><button type="button" class="ddl" onclick="vvDel(${i})" aria-label="Remove"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button></div>`
+    return `<div class="dit"><button type="button" class="dck${c.off?'':' on'}" onclick="vvSel(${i})" aria-label="Select item"></button>${p?`<a class="dimg" href="${purl(c.id)}"><img src="${p.img}" alt=""></a>`:'<span class="dimg"></span>'}<div class="dinf"><a class="dnm" href="${p?purl(c.id):'#'}">${esc(p?p.name:c.name)}</a><small>${p?esc(p.brand||p.cat||''):'Price request'}</small>${optTxt(c)?`<small class="vo">${esc(optTxt(c))}</small>`:''}${p?`<b class="dpr">${naira(p.price)}</b><div class="dq"><button type="button" onclick="vvSetQty(${i},-1)" aria-label="Less">‹</button><b>${c.qty}</b><button type="button" onclick="vvSetQty(${i},1)" aria-label="More">›</button></div>`:''}</div><button type="button" class="ddl" onclick="vvDel(${i})" aria-label="Remove"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></svg></button></div>`
   }).join('') : '<p class="emp">Your cart is empty.</p>';
   const d = $('#dsub');
   if (d) d.textContent = naira(tot);
@@ -316,13 +366,18 @@ function vvQ(d) {
 
 function vvAddId(id, q) {
   q = q || pq;
-  const c = cart.find(x => x.id === id);
-  c ? (c.qty = Math.min(10, c.qty + q), c.off = false) : cart.push({ id, qty: q });
+  const sel = vvChoose(id);
+  if (!sel) return false;
+  const c = cart.find(x => vvSame(x, id, sel));
+  c ? (c.qty = Math.min(10, c.qty + q), c.off = false) : cart.push({ id, qty: q, ...sel.line });
   save();
-  toast('Added to cart')
+  toast('Added to cart');
+  return true
 }
 
 function vvBuyNow(id) {
+  const sel = vvChoose(id);
+  if (!sel) return;
   const b = $('#buy');
   lsSet('vvp', {
     mode: b.dataset.mode || 'full',
@@ -331,8 +386,8 @@ function vvBuyNow(id) {
   cart.forEach(x => {
     x.off = true
   });
-  const c = cart.find(x => x.id === id);
-  c ? (c.qty = pq, c.off = false) : cart.push({ id, qty: pq });
+  const c = cart.find(x => vvSame(x, id, sel));
+  c ? (c.qty = pq, c.off = false) : cart.push({ id, qty: pq, ...sel.line });
   save();
   location.href = '/checkout'
 }
@@ -398,7 +453,7 @@ function cartPage() {
     return
   }
   const q = plan0(L), I = q.mode == 'inst';
-  el.innerHTML = `<div class="ck-g"><div class="tbl"><div class="th"><span>Product</span><span>${I?'Monthly':'Price'}</span><span>Quantity</span><span>${I?'Monthly total':'Total'}</span></div>${L.map(l=>{const i=cart.indexOf(cart.find(c=>c.id==l.id)),u=I?mo(l.p.price,q.m):l.p.price;return `<div class="tr2"><div class="pr2"><img src="${l.p.img}" alt=""><div><a href="${purl(l.id)}"><b>${esc(l.p.name)}</b></a><br><small class="g">In stock</small><br>${l.p.inst?`<label class="insl"><input type="checkbox" onchange="vvInsC('${esc(l.id)}',this.checked)" ${insOn(l.id)?'checked':''}> Add installation (+${naira(l.p.inst*l.qty)})</label><br>`:''}<button class="lk" onclick="vvDel(${i})">Remove</button> <button class="lk" onclick="vvLater(${i})">Save for later</button></div></div><span>${naira(u)}</span><span class="qt"><button onclick="vvSetQty(${i},-1)">−</button><b>${l.qty}</b><button onclick="vvSetQty(${i},1)">+</button></span><b class="o">${naira(u*l.qty)}</b></div>`}).join('')}<div class="row"><a class="btn ghost" href="/shop">Continue shopping</a><button class="btn ghost" onclick="vvClear()">Clear cart</button></div></div>
+  el.innerHTML = `<div class="ck-g"><div class="tbl"><div class="th"><span>Product</span><span>${I?'Monthly':'Price'}</span><span>Quantity</span><span>${I?'Monthly total':'Total'}</span></div>${L.map(l=>{const i=l.i,u=I?mo(l.p.price,q.m):l.p.price;return `<div class="tr2"><div class="pr2"><img src="${l.p.img}" alt=""><div><a href="${purl(l.id)}"><b>${esc(l.p.name)}</b></a>${optTxt(l)?`<br><small class="vo">${esc(optTxt(l))}</small>`:''}<br><small class="g">In stock</small><br>${l.p.inst?`<label class="insl"><input type="checkbox" onchange="vvInsC('${esc(l.id)}',this.checked)" ${insOn(l.id)?'checked':''}> Add installation (+${naira(l.p.inst*l.qty)})</label><br>`:''}<button class="lk" onclick="vvDel(${i})">Remove</button> <button class="lk" onclick="vvLater(${i})">Save for later</button></div></div><span>${naira(u)}</span><span class="qt"><button onclick="vvSetQty(${i},-1)">−</button><b>${l.qty}</b><button onclick="vvSetQty(${i},1)">+</button></span><b class="o">${naira(u*l.qty)}</b></div>`}).join('')}<div class="row"><a class="btn ghost" href="/shop">Continue shopping</a><button class="btn ghost" onclick="vvClear()">Clear cart</button></div></div>
  <aside class="sum"><h2>Order summary</h2><div class="sl"><span>Items</span><b>${q.n}</b></div>${I?`<div class="sl"><span>Monthly payment</span><b>${naira(mo(q.total,q.m))}</b></div><div class="sl"><span>Months</span><b>${q.m}</b></div>`:`<div class="sl"><span>Subtotal</span><b>${naira(q.total)}</b></div>`}<div class="sl"><span>Delivery</span><b>${q.total>=DLV.free_min?'Free in Uyo':'Fee by distance, shown at checkout'}</b></div>${(()=>{const n=insLines(L).reduce((s,x)=>s+x.fee,0);return n?`<div class="sl"><span>Installation</span><b>${naira(n)}</b></div>`:''})()}<h3>Choose your payment option</h3>
  <label class="opt"><input type="radio" name="pm" value="full" ${I?'':'checked'}><span><b>Pay in full</b><br>${naira(q.total)}, price locked.</span></label>
  <label class="opt ${q.okI?'':'dis'}"><input type="radio" name="pm" value="inst" ${I?'checked':''} ${q.okI?'':'disabled'}><span><b>Pay in instalments</b><br>${q.okI?'Choose 3 to '+q.ms[q.ms.length-1]+' months':q.why}</span></label>
@@ -468,8 +523,7 @@ function wlPage() {
 }
 
 function vvMove(id) {
-  vvAddId(id, 1);
-  if (wl.includes(id)) vvHeart(id)
+  if (vvAddId(id, 1) && wl.includes(id)) vvHeart(id)
 }
 // ---- product buy panel
 function vvBuy() {
@@ -973,7 +1027,7 @@ async function vvPay(o) {
           frequency: o.freq || 'monthly',
           weeks: o.weeks || 0,
           pay_now: o.freq == 'weekly' ? o.now : null,
-          items: o.items.map(i => ({ id: i.id, qty: i.qty })),
+          items: vvMerge(o.items),
           signed_name: o.signed,
           points: o.points || 0,
           use_discount: !!o.usedisc,
@@ -986,7 +1040,7 @@ async function vvPay(o) {
     try {
       await rest('rpc/save_order_extras', {
         method: 'POST',
-        body: JSON.stringify({ p_reference: ref, p_code: code, p_area: o.area || '', p_km: o.km || 0, p_uyo: !!o.uyo, p_free: !!o.dfree, p_items: o.items.map(i => ({ id: i.id, qty: i.qty })), p_install: (o.il || []).map(x => ({ id: x.id, qty: x.qty })) })
+        body: JSON.stringify({ p_reference: ref, p_code: code, p_area: o.area || '', p_km: o.km || 0, p_uyo: !!o.uyo, p_free: !!o.dfree, p_items: vvMerge(o.items), p_install: (o.il || []).map(x => ({ id: x.id, qty: x.qty })) })
       })
     } catch (_) {}
   } catch (e) {
@@ -1044,7 +1098,7 @@ function ckInit() {
  <div id="p1"><h2>Shipping address</h2><p class="note">We deliver only within Akwa Ibom State.</p><div class="g2"><input name="fn" placeholder="First name" value="${esc(nm[0]||'')}" required><input name="ln" placeholder="Last name" value="${esc(nm.slice(1).join(' '))}" required></div><div class="g2"><input name="phone" type="tel" placeholder="Phone number" value="${esc(m0.phone||'')}" required><input name="email" type="email" placeholder="Email address" value="${esc(sess.user.email)}" required></div><input name="street" placeholder="Street address" required><div class="g2"><input name="state" value="Akwa Ibom" readonly aria-label="State" required><input name="city" placeholder="City / area" value="Uyo" required></div><div class="dlv"><label>Delivery area<select name="area" id="dla" required><option value="">Choose your area</option>${DLV.areas.map((a,i)=>`<option value="${i}">${esc(a.n)}</option>`).join('')}<option value="x">Other (I will enter the distance)</option></select></label><label id="dlkmw" hidden>Distance from our shop in km<input id="dlkm" type="number" min="0.5" max="200" step="0.5" placeholder="e.g. 8"></label><button type="button" class="btn ghost" id="dlgeo">Use my location to work out the distance</button><p class="note" id="dlnote">Orders of ${naira(DLV.free_min)} and above are delivered free in Uyo. Below that, delivery is charged by distance.</p></div><textarea name="notes" placeholder="Order notes (optional)" rows="3"></textarea><button type="button" class="btn" id="n1">Continue to payment</button></div>
  <div id="p2" hidden><h2>Choose your payment option</h2><label class="opt"><input type="radio" name="plan" value="full" ${mode=='full'?'checked':''}><span><b>Pay in full</b><br>${naira(q.total)} for ${q.n} item${q.n>1?'s':''}, fixed price, locked when you pay.</span></label><label class="opt ${q.okI?'':'dis'}"><input type="radio" name="plan" value="inst" ${mode=='inst'?'checked':''} ${q.okI?'':'disabled'}><span><b>Pay in instalments</b><br>${q.okI?'Pay monthly or weekly. You pay your first instalment today.':q.why}</span></label><label id="mrow" hidden>Number of months <select id="mo">${q.ms.map(m=>`<option ${m==M?'selected':''}>${m}</option>`)}</select></label><label id="frow" hidden>Payment schedule <select id="fq2"><option value="m">Monthly</option><option value="w">Weekly (pay what you can)</option></select></label><label id="wrow" hidden>Number of weeks <select id="wk">${q.ws.map(w=>`<option ${w==q.ws[q.ws.length-1]?'selected':''}>${w}</option>`)}</select></label><p class="note" id="wnote" hidden></p><div id="vpbox" hidden></div><div id="spbox" hidden></div><div class="row"><button type="button" class="btn ghost" id="b2">Back</button><button type="button" class="btn" id="n2">Review order</button></div></div>
  <div id="p3" hidden><h2>Review and pay</h2><div id="rv"></div><div id="ag" class="ag" hidden></div><label class="chk"><input type="checkbox" id="tc" required> I agree to the <a href="/terms" target="_blank">Terms and Conditions</a> and Privacy Policy</label><div class="row"><button type="button" class="btn ghost" id="b3">Back</button><button class="btn" id="go">Pay</button></div></div></form>
- <aside class="sum"><h2>Order summary</h2>${L.map(l=>`<div class="it"><img src="${l.p.img}" alt=""><span>${esc(l.p.name)}<br><small>Qty ${l.qty}</small>${l.p.inst?`<br><label class="insl"><input type="checkbox" class="insck" data-id="${esc(l.id)}" ${insOn(l.id)?'checked':''}> Add installation (+${naira(l.p.inst*l.qty)})</label>`:''}</span></div>`).join('')}<div id="sm"></div><a class="lk" href="/cart">Edit cart</a></aside></div>`;
+ <aside class="sum"><h2>Order summary</h2>${L.map(l=>`<div class="it"><img src="${l.p.img}" alt=""><span>${esc(l.p.name)}${optTxt(l)?`<br><small class="vo">${esc(optTxt(l))}</small>`:''}<br><small>Qty ${l.qty}</small>${l.p.inst?`<br><label class="insl"><input type="checkbox" class="insck" data-id="${esc(l.id)}" ${insOn(l.id)?'checked':''}> Add installation (+${naira(l.p.inst*l.qty)})</label>`:''}</span></div>`).join('')}<div id="sm"></div><a class="lk" href="/cart">Edit cart</a></aside></div>`;
   const f = $('#cf'), go = n => {
     step = n;
     [1, 2, 3].forEach(i => {
@@ -1176,7 +1230,7 @@ function ckInit() {
       months: i && !fw ? m : 0,
       freq: fw ? 'weekly' : 'monthly',
       weeks: fw ? w : 0,
-      items: L.map(l => ({ id: l.id, qty: l.qty, name: l.p.name })),
+      items: L.map(l => ({ id: l.id, qty: l.qty, name: l.p.name, size: l.size || '', color: l.color || '' })),
       total: fw ? wkTotal(q.total, w) : i ? q.total * (1 + RATE[m]) : q.total,
       monthly: i && !fw ? mo(q.total, m) : 0,
       wmin: fw ? wkMin(q.total, w) : 0
@@ -1192,6 +1246,8 @@ function ckInit() {
     o.area = DS.area;
     o.addr += c.dl ? ' | Delivery fee: ' + naira(c.dl) + ' (' + DS.area + ', ' + DS.km + ' km)' : ' | Delivery: free (' + (DS.area || 'Uyo') + ')';
     c.il.forEach(x => o.addr += ' | Installation: ' + x.name + ' x' + x.qty + ' ' + naira(x.fee))
+    const vo = o.items.filter(x => x.size || x.color);
+    if (vo.length) o.addr += ' | Options: ' + vo.map(x => x.name + ' (' + optTxt(x) + ') x' + x.qty).join('; ');
     o.points = i ? 0 : c.pp;
     o.usedisc = i ? false : c.rd > 0;
     o.spin = c.sc ? c.sc.id : null;
@@ -1240,7 +1296,7 @@ function prodPage() {
   }
   const d = p.raw, im = (d.image_paths || []).map(x => SB('product-images/' + x)), ft = d.features || [], sp = Object.entries(d.specs || {}), q = esc(id);
   document.title = d.name + ' | ValueVille MALL';
-  el.innerHTML = `<nav class="crumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / ${esc(d.name)}</nav><div class="pd">${vvGalHtml(im.length?im:[p.img],d.name)}<div class="info"><button class="heart big" data-id="${q}" onclick="vvHeart(this.dataset.id)"><i>♡</i> <span>Save to wishlist</span></button><small>${esc(d.brand||'')}</small>${vvNew(d)?'<span class="nb nb-l">New arrival</span>':''}<h1>${esc(d.name)}</h1><p>${esc(d.short_description||'')}</p><div id="buy" data-pid="${q}"></div>${p.inst?instBox(id,p):''}<div class="qty"><button type="button" onclick="vvQ(-1)">−</button><b id="q1">1</b><button type="button" onclick="vvQ(1)">+</button></div><div class="row"><button class="btn" onclick="vvBuyNow('${q}')">Buy now</button><button class="btn ghost" onclick="vvAddId('${q}')">Add to Cart</button></div><ul class="trust"><li>Track your order</li><li>Pay in full or instalments</li><li>Delivery across Akwa Ibom</li></ul></div></div><div class="pd2"><div>${d.description?`<h2>About this product</h2><p>${esc(d.description)}</p>`:''}${ft.length?`<h2>Key features</h2><ul class="ft-l">${ft.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div><div>${sp.length?`<h2>Specifications</h2><table class="spec">${sp.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}</div></div>`;
+  el.innerHTML = `<nav class="crumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / ${esc(d.name)}</nav><div class="pd">${vvGalHtml(im.length?im:[p.img],d.name)}<div class="info"><button class="heart big" data-id="${q}" onclick="vvHeart(this.dataset.id)"><i>♡</i> <span>Save to wishlist</span></button><small>${esc(d.brand||'')}</small>${vvNew(d)?'<span class="nb nb-l">New arrival</span>':''}<h1>${esc(d.name)}</h1><p>${esc(d.short_description||'')}</p><div id="buy" data-pid="${q}"></div>${p.inst?instBox(id,p):''}${vvOptHtml(d,q)}<div class="qty"><button type="button" onclick="vvQ(-1)">−</button><b id="q1">1</b><button type="button" onclick="vvQ(1)">+</button></div><div class="row"><button class="btn" onclick="vvBuyNow('${q}')">Buy now</button><button class="btn ghost" onclick="vvAddId('${q}')">Add to Cart</button></div><ul class="trust"><li>Track your order</li><li>Pay in full or instalments</li><li>Delivery across Akwa Ibom</li></ul></div></div><div class="pd2"><div>${d.description?`<h2>About this product</h2><p>${esc(d.description)}</p>`:''}${ft.length?`<h2>Key features</h2><ul class="ft-l">${ft.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}</div><div>${sp.length?`<h2>Specifications</h2><table class="spec">${sp.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}</div></div>`;
   vvBuy();
   wdraw();
   gmSwipe()

@@ -477,3 +477,8 @@ body:has(#adm) main > .blk {
     height: 8px;
   }
 }
+
+/* Product form: sizes and colors */
+.vfields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 14px; }
+.vfields .note { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 600px) { .vfields { grid-template-columns: 1fr; } }
